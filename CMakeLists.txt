@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16) # Задаём минимальную версию CMake.
+project(SupportSystem LANGUAGES CXX) # Создаём проект системы поддержки.
+
+set(CMAKE_CXX_STANDARD 17) # Используем пройденный стандарт C++17.
+set(CMAKE_CXX_STANDARD_REQUIRED ON) # Требуем поддержку выбранного стандарта.
+set(CMAKE_CXX_EXTENSIONS OFF) # Отключаем расширения компилятора.
+
+add_library(support_lib Types.cpp User.cpp SupportAgent.cpp Ticket.cpp SupportSystem.cpp SupportSystemFile.cpp Console.cpp) # Собираем реализацию в библиотеку для программы и тестов.
+target_include_directories(support_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}) # Передаём путь к заголовкам зависимым целям.
+add_executable(support_system main.cpp) # Создаём исполняемую программу.
+target_link_libraries(support_system PRIVATE support_lib) # Подключаем реализацию системы.
+
+option(BUILD_TESTS "Build Google Test tests" ON) # Позволяем собирать программу без тестов.
+if(BUILD_TESTS) # Подключаем тесты при включённой опции.
+    enable_testing() # Разрешаем запуск через CTest.
+    add_subdirectory(tests) # Подключаем проверки программы.
+endif()

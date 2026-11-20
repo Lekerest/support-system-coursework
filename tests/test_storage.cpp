@@ -15,15 +15,15 @@ namespace
 class StorageTest : public ::testing::Test // Для каждого теста готовим свой временный каталог.
 {
 private:
-    std::filesystem::path directory;
+    std::filesystem::path directory; // Каталог, которым владеет этот тест.
 
 protected:
-    std::string path;
+    std::string path; // Путь к файлу внутри временного каталога.
 
     void SetUp() override // Подбираем свободную папку для файла проверки.
     {
         const std::filesystem::path root = std::filesystem::temp_directory_path();
-        for (int number = 1; number <= 100; ++number)
+        for (int number = 1; number <= 100; ++number) // Перебираем имена, пока не создадим свободный каталог.
         {
             const std::filesystem::path candidate = root / ("support-system-test-" + std::to_string(number));
             if (std::filesystem::exists(std::filesystem::symlink_status(candidate)))
@@ -59,12 +59,12 @@ protected:
     {
         std::ifstream in(path, std::ios::binary);
         std::ostringstream data;
-        data << in.rdbuf();
+        data << in.rdbuf(); // Копируем содержимое файла в строковый поток.
         return data.str();
     }
 };
 
-const std::string savedState =
+const std::string savedState = // Образец формата V1 с пропусками в номерах.
     "SUPPORT_SYSTEM_V1\n2\nUSER\n4\nАнна Петрова\nAGENT\n9\nИван Сидоров\n2\n1\n2\n"
     "1\n7\n4\nОшибка входа\nНе работает вход в систему\n1\n1\n9\n";
 }
@@ -78,7 +78,7 @@ TEST_F(StorageTest, SavesExactFormatAndReplacesAnExistingFile) // Сравнив
     system.assignTicket(ticket, 2);
     system.saveToFile(path);
     EXPECT_EQ(readFile(), "SUPPORT_SYSTEM_V1\n2\nUSER\n1\nАнна Петрова\nAGENT\n2\nИван Сидоров\n2\n2\n1\n1\n1\n1\nОшибка входа\nНе работает вход в систему\n1\n1\n2\n");
-    system.startTicket(ticket);
+    system.startTicket(ticket); // Меняем статус перед повторным сохранением.
     system.closeTicket(ticket);
     ASSERT_NO_THROW(system.saveToFile(path));
     SupportSystem loaded;
@@ -93,7 +93,7 @@ TEST_F(StorageTest, LoadsSparseIdsPolymorphicUsersAndContinuesCounters) // За�
     writeFile(savedState);
     SupportSystem system;
     system.addUser("Заменяемый пользователь");
-    system.loadFromFile(path);
+    system.loadFromFile(path); // Восстанавливаем данные из подготовленного файла.
     EXPECT_EQ(system.getUsers().size(), 2U);
     EXPECT_EQ(system.getTickets().size(), 1U);
     EXPECT_THROW(system.getUser(1), std::out_of_range);
@@ -137,7 +137,7 @@ TEST_F(StorageTest, RoundTripsEveryStatusAndEmptySystem) // Сохраняем �
         EXPECT_EQ(loaded.getTicket(index).getStatus(), static_cast<Status>(index - 1));
         EXPECT_EQ(loaded.getTicket(index).getAssigneeId(), index == 1 ? 0 : 2);
     }
-    SupportSystem empty;
+    SupportSystem empty; // Проверяем, что пустое сохранение сбрасывает списки и нумерацию.
     empty.saveToFile(path);
     loaded.loadFromFile(path);
     EXPECT_TRUE(loaded.getUsers().empty());
@@ -164,7 +164,7 @@ TEST_F(StorageTest, RejectsMalformedRecordsWithoutReplacingCurrentState) // По
     SupportSystem system;
     system.addUser("Исходный пользователь");
     system.registerTicket(1, "Исходная тема", "Исходное описание", Category::Other);
-    for (const std::string& data : invalidFiles)
+    for (const std::string& data : invalidFiles) // Загружаем повреждённые файлы поверх одних и тех же данных.
     {
         SCOPED_TRACE(data); // При падении теста показываем содержимое файла.
         writeFile(data);
@@ -195,7 +195,7 @@ TEST_F(StorageTest, RejectsBadTicketReferencesDuplicatesAndRestoredStates) // О
         "2\n1\n1\nТема\nОписание\n1\n0\n0\n1\n1\nДубль\nОписание\n1\n0\n0\n"
     };
     SupportSystem system;
-    for (const std::string& records : invalidTickets)
+    for (const std::string& records : invalidTickets) // Подставляем каждый вариант заявок после корректных пользователей.
     {
         SCOPED_TRACE(records);
         writeFile(prefix + records);
@@ -215,7 +215,7 @@ TEST_F(StorageTest, RejectsMaximumIdsAndPreventsCounterOverflow) // Провер
     writeFile("SUPPORT_SYSTEM_V1\n1\nUSER\n1\nАнна\n1\n" + maximum + "\n1\nТема\nОписание\n1\n0\n0\n");
     EXPECT_THROW(system.loadFromFile(path), std::runtime_error);
     writeFile("SUPPORT_SYSTEM_V1\n1\nUSER\n" + beforeMaximum + "\nАнна\n1\n" + beforeMaximum + "\n" + beforeMaximum + "\nТема\nОписание\n1\n0\n0\n");
-    system.loadFromFile(path);
+    system.loadFromFile(path); // После загрузки оба счётчика уже достигли предела.
     EXPECT_THROW(system.addUser("Ещё один"), std::overflow_error);
     EXPECT_THROW(system.addAgent("Техник", {Category::Technical}), std::overflow_error);
     EXPECT_THROW(system.registerTicket(std::numeric_limits<int>::max() - 1, "Ещё тема", "Описание", Category::Technical), std::overflow_error);
@@ -272,7 +272,7 @@ TEST_F(StorageTest, OccupiedTemporaryPathPreservesOriginalFileAndExistingObject)
     system.addUser("Новое состояние");
     const std::string temporaryPath = path + ".tmp";
     const std::string missingPath = path + ".missing";
-    for (int kind = 0; kind < 3; ++kind)
+    for (int kind = 0; kind < 3; ++kind) // Проверяем обычный файл и два варианта символических ссылок.
     {
         SCOPED_TRACE(kind);
         writeFile(savedState);

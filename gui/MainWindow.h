@@ -24,28 +24,28 @@ private:
     SupportSystem system; // Храним одну модель для обеих вкладок.
     QString fileDirectory; // Запоминаем папку последнего открытого или сохранённого файла.
     QTableWidget* tickets; // Виджеты принадлежат страницам Qt, здесь сохраняем указатели для обновления.
-    QTableWidget* users;
-    QPlainTextEdit* details;
-    QPushButton* classifyButton;
+    QTableWidget* users; // Таблица пользователей и исполнителей.
+    QPlainTextEdit* details; // Карточка выбранной заявки.
+    QPushButton* classifyButton; // Кнопки заявки включаются в зависимости от статуса.
     QPushButton* assignButton;
     QPushButton* unassignButton;
     QPushButton* startButton;
-    QPushButton* closeOrReopenButton;
+    QPushButton* closeOrReopenButton; // Повторно используем одну кнопку для двух действий.
 
-    QWidget* createTicketsPage();
-    QWidget* createUsersPage();
+    QWidget* createTicketsPage(); // Создаём вкладку с заявками.
+    QWidget* createUsersPage(); // Создаём вкладку с пользователями и исполнителями.
     void refreshTickets(int ticketId = 0); // После операции заново показываем заявки.
     void refreshUsers(); // Обновляем таблицу после добавления или загрузки.
     void updateTicketDetails(); // Показываем карточку и доступные действия.
-    int selectedTicketId() const;
-    void addUser(bool agent);
-    void registerTicket();
-    void classifyTicket();
-    void assignTicket();
-    void runTicketAction(const std::function<void(int)>& action);
-    QFileDialog* createFileDialog(const QString& title);
-    void saveFile();
-    void openFile();
-    void saveToPath(const QString& path);
-    void loadFromPath(const QString& path);
+    int selectedTicketId() const; // Возвращаем номер заявки или 0, если строка не выбрана.
+    void addUser(bool agent); // Открываем форму с учётом выбранной роли.
+    void registerTicket(); // Открываем форму новой заявки.
+    void classifyTicket(); // Предлагаем выбрать категорию.
+    void assignTicket(); // Предлагаем выбрать исполнителя.
+    void runTicketAction(const std::function<void(int)>& action); // Применяем действие к выделенной заявке.
+    QFileDialog* createFileDialog(const QString& title); // Настраиваем общие свойства файлового диалога.
+    void saveFile(); // Просим выбрать путь для сохранения.
+    void openFile(); // Просим выбрать сохранённый файл.
+    void saveToPath(const QString& path); // Передаём выбранный путь в модель для записи.
+    void loadFromPath(const QString& path); // Загружаем данные по выбранному пути.
 };

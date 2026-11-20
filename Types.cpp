@@ -14,7 +14,7 @@ bool isValidStatus(Status status) // Разрешаем только четыр�
         || status == Status::InProgress || status == Status::Closed;
 }
 
-std::string categoryName(Category category) // Название для консольного вывода.
+std::string categoryName(Category category) // Русское название категории для консоли и окна.
 {
     switch (category)
     {
@@ -28,7 +28,7 @@ std::string categoryName(Category category) // Название для конс�
     throw std::invalid_argument("Неизвестная категория");
 }
 
-std::string statusName(Status status) // Название для консольного вывода.
+std::string statusName(Status status) // Русское название статуса для консоли и окна.
 {
     switch (status)
     {
@@ -67,13 +67,13 @@ Status statusFromInt(int value) // Не допускаем неизвестны�
 void validateText(const std::string& value, const std::string& fieldName) // Общая проверка текстовых полей.
 {
     bool hasText = false;
-    for (unsigned char character : value)
+    for (unsigned char character : value) // Передаём в isspace байты без отрицательных значений.
     {
         if (character == '\n' || character == '\r' || character == '\0')
         {
             throw std::invalid_argument(fieldName + ": недопустимый символ"); // Сохраняем построчный формат.
         }
-        if (!std::isspace(character))
+        if (!std::isspace(character)) // Для непустого поля нужен хотя бы один символ кроме пробельных.
         {
             hasText = true;
         }

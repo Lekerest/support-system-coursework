@@ -20,14 +20,14 @@
 #include <QTimer>
 #include <functional>
 
-namespace
+namespace // Вспомогательные функции для работы тестов с окном.
 {
-void fillDialog(MainWindow& window, const char* buttonName, const std::function<void(QDialog&)>& fill)
+void fillDialog(MainWindow& window, const char* buttonName, const std::function<void(QDialog&)>& fill) // Открываем форму кнопкой и передаём её в сценарий теста.
 {
     QPushButton* button = window.findChild<QPushButton*>(QString::fromUtf8(buttonName));
     ASSERT_NE(button, nullptr);
     ASSERT_TRUE(button->isEnabled());
-    QTimer::singleShot(0, &window, [fill]
+    QTimer::singleShot(0, &window, [fill] // Заполняем форму после её открытия в цикле событий Qt.
     {
         QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
         ASSERT_NE(dialog, nullptr);
@@ -40,14 +40,14 @@ void fillDialog(MainWindow& window, const char* buttonName, const std::function<
     button->click();
 }
 
-void enterText(QDialog& dialog, const char* field, const char* text)
+void enterText(QDialog& dialog, const char* field, const char* text) // Ищем поле формы по имени и вводим текст.
 {
     QLineEdit* edit = dialog.findChild<QLineEdit*>(QString::fromUtf8(field));
     ASSERT_NE(edit, nullptr);
     edit->setText(QString::fromUtf8(text));
 }
 
-void acceptDialog(QDialog& dialog)
+void acceptDialog(QDialog& dialog) // Подтверждаем форму той же кнопкой, что и пользователь.
 {
     QDialogButtonBox* buttons = dialog.findChild<QDialogButtonBox*>();
     ASSERT_NE(buttons, nullptr);
@@ -55,7 +55,7 @@ void acceptDialog(QDialog& dialog)
     buttons->button(QDialogButtonBox::Ok)->click();
 }
 
-void selectPath(QFileDialog& file, const QString& path)
+void selectPath(QFileDialog& file, const QString& path) // Вводим путь в файловом диалоге и проверяем подтверждение.
 {
     const QFileInfo entry(path);
     file.setDirectory(entry.absolutePath());
@@ -70,7 +70,7 @@ void selectPath(QFileDialog& file, const QString& path)
     bool accepted = false;
     const QMetaObject::Connection connection = QObject::connect(&file, &QDialog::accepted, [&accepted] { accepted = true; });
     dialog.accept();
-    QApplication::processEvents();
+    QApplication::processEvents(); // Даём Qt завершить обработку подтверждения.
     QObject::disconnect(connection);
     EXPECT_TRUE(accepted);
 }
@@ -84,13 +84,13 @@ TEST(MainWindowTest, RegistersAssignsClosesAndReopensTicket) // Проверяе
     ASSERT_NE(tabs, nullptr);
     tabs->setCurrentIndex(1); // Открываем список пользователей.
 
-    fillDialog(window, "addUser", [](QDialog& dialog)
+    fillDialog(window, "addUser", [](QDialog& dialog) // Проверяем, что обычный пользователь добавляется без выбора категорий.
     {
         EXPECT_TRUE(dialog.findChildren<QCheckBox*>().empty()); // В форме пользователя показываем только имя.
         enterText(dialog, "name", "Иван Петров");
         acceptDialog(dialog);
     });
-    fillDialog(window, "addAgent", [](QDialog& dialog)
+    fillDialog(window, "addAgent", [](QDialog& dialog) // Добавляем исполнителя с технической специализацией.
     {
         enterText(dialog, "name", "Анна Соколова");
         QCheckBox* technical = dialog.findChild<QCheckBox*>("technical");
@@ -104,7 +104,7 @@ TEST(MainWindowTest, RegistersAssignsClosesAndReopensTicket) // Проверяе
     ASSERT_EQ(users->rowCount(), 2);
 
     tabs->setCurrentIndex(0); // Переходим к заявкам.
-    fillDialog(window, "newTicket", [](QDialog& dialog)
+    fillDialog(window, "newTicket", [](QDialog& dialog) // Создаём заявку через ту же форму, что видит пользователь.
     {
         enterText(dialog, "title", "Не работает принтер");
         enterText(dialog, "description", "Не печатает документы");
@@ -120,7 +120,7 @@ TEST(MainWindowTest, RegistersAssignsClosesAndReopensTicket) // Проверяе
     EXPECT_TRUE(details->toPlainText().contains("Статус: Новая"));
     EXPECT_TRUE(details->toPlainText().contains("Исполнитель: не назначен"));
 
-    fillDialog(window, "assign", [](QDialog& dialog)
+    fillDialog(window, "assign", [](QDialog& dialog) // Подтверждаем единственного подходящего исполнителя.
     {
         acceptDialog(dialog);
     });
@@ -132,7 +132,7 @@ TEST(MainWindowTest, RegistersAssignsClosesAndReopensTicket) // Проверяе
     ASSERT_NE(start, nullptr);
     ASSERT_NE(close, nullptr);
     EXPECT_FALSE(close->isEnabled());
-    start->click();
+    start->click(); // Проверяем переход в работу перед закрытием.
     EXPECT_EQ(tickets->item(0, 3)->text(), QString::fromUtf8("В работе"));
     close->click();
     EXPECT_EQ(tickets->item(0, 3)->text(), QString::fromUtf8("Закрыта"));
@@ -161,7 +161,7 @@ TEST(MainWindowTest, OpensAndSavesTheSameFormatAsConsole) // Открываем 
     original.assignTicket(id, agent);
     original.startTicket(id);
     original.closeTicket(id);
-    original.saveToFile(QFile::encodeName(inputPath).toStdString());
+    original.saveToFile(QFile::encodeName(inputPath).toStdString()); // Готовим файл V1 без расширения через модель.
 
     MainWindow window;
     window.show();
@@ -186,7 +186,7 @@ TEST(MainWindowTest, OpensAndSavesTheSameFormatAsConsole) // Открываем 
     reopen->click(); // Ранее сохранённую закрытую заявку тоже можно открыть.
     EXPECT_EQ(tickets->item(0, 3)->text(), QString::fromUtf8("Назначена"));
 
-    fillDialog(window, "classify", [](QDialog& dialog)
+    fillDialog(window, "classify", [](QDialog& dialog) // Меняем категорию на другую специализацию того же исполнителя.
     {
         QComboBox* category = dialog.findChild<QComboBox*>();
         ASSERT_NE(category, nullptr);
@@ -197,7 +197,7 @@ TEST(MainWindowTest, OpensAndSavesTheSameFormatAsConsole) // Открываем 
 
     QPushButton* unassign = window.findChild<QPushButton*>("unassign");
     ASSERT_NE(unassign, nullptr);
-    unassign->click();
+    unassign->click(); // Проверяем возвращение в очередь новых.
     EXPECT_EQ(tickets->item(0, 3)->text(), QString::fromUtf8("Новая"));
 
     QPushButton* save = window.findChild<QPushButton*>("saveFile");
@@ -209,14 +209,14 @@ TEST(MainWindowTest, OpensAndSavesTheSameFormatAsConsole) // Открываем 
     EXPECT_TRUE(saveDialog->testOption(QFileDialog::DontUseNativeDialog));
     EXPECT_EQ(saveDialog->directory().canonicalPath(), QFileInfo(outputPath).absoluteDir().canonicalPath());
     selectPath(*saveDialog, outputPath);
-    SupportSystem saved;
+    SupportSystem saved; // Проверяем файл, записанный из окна, через общую модель.
     ASSERT_NO_THROW(saved.loadFromFile(QFile::encodeName(outputPath).toStdString()));
     EXPECT_EQ(saved.getTicket(id).getCategory(), Category::Account);
     EXPECT_EQ(saved.getTicket(id).getAssigneeId(), 0);
     EXPECT_TRUE(window.statusBar()->currentMessage().contains(QFileInfo(outputPath).fileName())); // Видно, куда записали данные.
 }
 
-int main(int argc, char* argv[])
+int main(int argc, char* argv[]) // Создаём приложение Qt перед запуском Google Test.
 {
     QApplication app(argc, argv);
     ::testing::InitGoogleTest(&argc, argv);

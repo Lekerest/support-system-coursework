@@ -4,7 +4,7 @@
 #include <sstream> // Проверяем числовой ввод через обычный строковый поток.
 #include <stdexcept> // Сообщаем об ошибках ввода через исключения.
 
-namespace
+namespace // Вспомогательные функции меню используются только в этом файле.
 {
 bool readConsoleText(std::istream& in, std::ostream& out, const std::string& prompt, std::string& value) // Читаем целую строку с пробелами.
 {
@@ -55,7 +55,7 @@ void printConsoleUsers(const SupportSystem& system, std::ostream& out) // Пок
     {
         out << '#' << user->getId() << " | " << user->getName();
         bool isAgent = false; // Отмечаем исполнителя, когда найдём и выведем первую специализацию.
-        for (int code = 1; code <= 3; ++code)
+        for (int code = 1; code <= 3; ++code) // Выводим только категории, которые пользователь может обрабатывать.
         {
             const Category category = categoryFromInt(code);
             if (user->canHandle(category)) // Виртуальный вызов проверяет компетенции реального объекта.
@@ -64,7 +64,7 @@ void printConsoleUsers(const SupportSystem& system, std::ostream& out) // Пок
                 isAgent = true;
             }
         }
-        if (!isAgent)
+        if (!isAgent) // Без специализаций показываем обычного пользователя.
         {
             out << " | пользователь";
         }
@@ -167,7 +167,7 @@ void addConsoleAgent(SupportSystem& system, std::istream& in, std::ostream& out)
             return;
         }
         const Category category = categoryFromInt(code); // Проверяем номер сразу после ввода.
-        if (std::find(categories.begin(), categories.end(), category) != categories.end())
+        if (std::find(categories.begin(), categories.end(), category) != categories.end()) // Останавливаем ввод при повторе категории.
         {
             throw std::invalid_argument("Специализации не должны повторяться");
         }
@@ -193,7 +193,7 @@ void registerConsoleTicket(SupportSystem& system, std::istream& in, std::ostream
     {
         system.getUser(requesterId); // Проверяем автора до ввода темы и описания.
     }
-    catch (const std::out_of_range&)
+    catch (const std::out_of_range&) // При неверном номере автора сразу возвращаемся в меню.
     {
         out << "Ошибка: Автор с номером " << requesterId << " не найден.\n";
         return;
@@ -241,14 +241,14 @@ void runTicketCommand(int command, SupportSystem& system, std::istream& in, std:
     {
         return;
     }
-    if (command == 7 || command == 8)
+    if (command == 7 || command == 8) // Для изменения категории и назначения проверяем заявку до ввода параметров.
     {
         const Ticket& ticket = system.getTicket(ticketId); // Проверяем номер и статус до следующего вопроса.
         if (!ticket.isBeforeStart())
         {
             throw std::logic_error("Менять категорию и исполнителя можно только до начала работы");
         }
-        if (command == 8 && !hasMatchingAgent(system, ticket.getCategory()))
+        if (command == 8 && !hasMatchingAgent(system, ticket.getCategory())) // Подсказываем про исполнителей, ввод оставляем доступным.
         {
             out << "Подсказка: для категории «" << categoryName(ticket.getCategory())
                 << "» пока нет подходящих исполнителей. Добавить исполнителя можно в пункте 2.\n";
@@ -333,7 +333,7 @@ void runConsole(SupportSystem& system, std::istream& in, std::ostream& out) // �
         }
         try
         {
-            switch (command)
+            switch (command) // Направляем номер команды в нужную операцию.
             {
                 case 1:
                     addConsoleUser(system, in, out);

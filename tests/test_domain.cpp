@@ -28,7 +28,7 @@ TEST(DomainTypes, ConvertsKnownCodesAndRejectsUnknownEnums) // Проверяе�
             EXPECT_TRUE(isValidCategory(static_cast<Category>(code)));
             EXPECT_FALSE(categoryName(static_cast<Category>(code)).empty());
         }
-        else
+        else // Коды за пределами списка категорий отклоняем.
         {
             EXPECT_FALSE(isValidCategory(static_cast<Category>(code)));
             EXPECT_THROW(categoryFromInt(code), std::invalid_argument);
@@ -39,7 +39,7 @@ TEST(DomainTypes, ConvertsKnownCodesAndRejectsUnknownEnums) // Проверяе�
             EXPECT_TRUE(isValidStatus(static_cast<Status>(code)));
             EXPECT_FALSE(statusName(static_cast<Status>(code)).empty());
         }
-        else
+        else // Коды за пределами списка статусов отклоняем.
         {
             EXPECT_FALSE(isValidStatus(static_cast<Status>(code)));
             EXPECT_THROW(statusFromInt(code), std::invalid_argument);
@@ -113,13 +113,13 @@ TEST(DomainTicket, FollowsAssignmentReassignmentAndCompletionLifecycle) // Пр�
     EXPECT_EQ(ticket.getStatus(), Status::New);
     EXPECT_EQ(ticket.getAssigneeId(), 0);
     ticket.assign(7);
-    ticket.start();
+    ticket.start(); // Переходим к выполнению после назначения.
     EXPECT_EQ(ticket.getStatus(), Status::InProgress);
     ticket.close();
     EXPECT_EQ(ticket.getStatus(), Status::Closed);
     EXPECT_EQ(ticket.getAssigneeId(), 7);
     EXPECT_EQ(ticket.getCategory(), Category::Other);
-    EXPECT_EQ(ticket.getId(), 1);
+    EXPECT_EQ(ticket.getId(), 1); // Проверяем, что работа над заявкой не изменила её номер и текст.
     EXPECT_EQ(ticket.getRequesterId(), 2);
     EXPECT_EQ(ticket.getTitle(), "  Не работает вход  ");
     EXPECT_EQ(ticket.getDescription(), "Ошибка при вводе пароля");
@@ -136,7 +136,7 @@ TEST(DomainTicket, RejectsInvalidConstructionAndRestoredState) // Проверя
     EXPECT_THROW(Ticket(1, 2, "Тема", "Описание", Category::Other, static_cast<Status>(-1)), std::invalid_argument);
     EXPECT_THROW(Ticket(1, 2, "Тема", "Описание", Category::Other, static_cast<Status>(4)), std::invalid_argument);
 
-    for (int code = 0; code <= 3; ++code)
+    for (int code = 0; code <= 3; ++code) // Проверяем требование к исполнителю для каждого статуса.
     {
         const Status status = static_cast<Status>(code);
         EXPECT_THROW(Ticket(1, 2, "Тема", "Описание", Category::Other, status, -1), std::invalid_argument);
@@ -144,7 +144,7 @@ TEST(DomainTicket, RejectsInvalidConstructionAndRestoredState) // Проверя
         {
             EXPECT_THROW(Ticket(1, 2, "Тема", "Описание", Category::Other, status, 3), std::invalid_argument);
         }
-        else
+        else // Во всех остальных статусах нужен исполнитель.
         {
             EXPECT_THROW(Ticket(1, 2, "Тема", "Описание", Category::Other, status, 0), std::invalid_argument);
             const Ticket restored(1, 2, "Тема", "Описание", Category::Other, status, 3);
@@ -156,7 +156,7 @@ TEST(DomainTicket, RejectsInvalidConstructionAndRestoredState) // Проверя
 
 TEST(DomainTicket, InvalidInputPreservesNewAndAssignedState) // Неверные аргументы не должны менять заявку.
 {
-    for (int code = 0; code <= 1; ++code)
+    for (int code = 0; code <= 1; ++code) // Пробуем неверные изменения для новой и назначенной заявки.
     {
         const Status status = static_cast<Status>(code);
         const int assignee = code == 0 ? 0 : 8;
@@ -191,7 +191,7 @@ TEST(DomainTicket, AssignedTicketCannotCloseWithoutStarting) // Сначала �
 
 TEST(DomainTicket, StartedAndClosedTicketsRejectEditingAndRepeatedStart) // После начала работы менять категорию или исполнителя нельзя.
 {
-    for (int code = 2; code <= 3; ++code)
+    for (int code = 2; code <= 3; ++code) // Проверяем ограничения для заявок в работе и закрытых.
     {
         const Status status = static_cast<Status>(code);
         Ticket ticket(1, 2, "Тема", "Описание", Category::Technical, status, 3);

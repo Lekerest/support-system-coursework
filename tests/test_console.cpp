@@ -69,7 +69,7 @@ TEST(ConsoleTest, ListsRolesAndReclassifiesAfterUnassignment) // Проверя�
     const int agent = system.addAgent("Ольга", {Category::Technical, Category::Account});
     const int ticket = system.registerTicket(author, "Печать", "Ошибка", Category::Technical);
     system.assignTicket(ticket, agent); // До запуска меню заявка уже назначена.
-    std::istringstream input("3\n9\n1\n7\n1\n3\n6\n1\n0\n");
+    std::istringstream input("3\n9\n1\n7\n1\n3\n6\n1\n0\n"); // Просматриваем роли, снимаем назначение и меняем категорию.
     std::ostringstream output;
     runConsole(system, input, output);
     EXPECT_EQ(system.getTicket(ticket).getCategory(), Category::Other); // Меню сохранило новую категорию.
@@ -120,7 +120,7 @@ TEST(ConsoleTest, UnavailableTicketsStopBeforeCategoryOrAssignee) // Для от
     const int ticket = system.registerTicket(author, "Принтер", "Не печатает", Category::Technical);
     system.assignTicket(ticket, agent);
     system.startTicket(ticket);
-    std::istringstream input("7\n99\n8\n99\n7\n1\n8\n1\n0\n");
+    std::istringstream input("7\n99\n8\n99\n7\n1\n8\n1\n0\n"); // Повторяем команды для неизвестной заявки и для заявки в работе.
     std::ostringstream output;
     runConsole(system, input, output);
 
@@ -195,7 +195,7 @@ TEST(ConsoleTest, ReopensClosedTicketFromMenu) // Проверяем повто�
     system.startTicket(ticket);
     system.closeTicket(ticket);
 
-    std::istringstream input("12\n1\n6\n1\n0\n");
+    std::istringstream input("12\n1\n6\n1\n0\n"); // Открываем закрытую заявку и смотрим её карточку.
     std::ostringstream output;
     runConsole(system, input, output);
     EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::Assigned);

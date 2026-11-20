@@ -1,5 +1,8 @@
+# Отслеживаем настройки, документацию и скрипт покрытия.
 !Doxyfile
 !Overview.dox
 !README.md
 !coverage.sh
+
+# Готовый HTML создаёт Doxygen.
 /docs/

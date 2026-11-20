@@ -17,7 +17,7 @@ Ticket::Ticket(int id, int requesterId, const std::string& title, const std::str
     {
         throw std::invalid_argument("Неизвестная категория или статус заявки");
     }
-    if ((status == Status::New && assigneeId != 0) || (status != Status::New && assigneeId <= 0))
+    if ((status == Status::New && assigneeId != 0) || (status != Status::New && assigneeId <= 0)) // Только у новой заявки номер исполнителя равен нулю.
     {
         throw std::invalid_argument("Исполнитель не соответствует статусу заявки"); // Проверяем и восстановленные заявки.
     }
@@ -96,7 +96,7 @@ void Ticket::unassign() // Возвращаем назначенную заяв�
     {
         throw std::logic_error("Снять исполнителя можно только у назначенной заявки");
     }
-    assigneeId = 0;
+    assigneeId = 0; // Сбрасываем исполнителя при возврате в очередь.
     status = Status::New;
 }
 

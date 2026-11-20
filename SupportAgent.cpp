@@ -16,7 +16,7 @@ SupportAgent::SupportAgent(int id, const std::string& name, const std::vector<Ca
         {
             throw std::invalid_argument("Неизвестная специализация");
         }
-        for (std::size_t previous = 0; previous < index; ++previous)
+        for (std::size_t previous = 0; previous < index; ++previous) // Сравниваем категорию с уже проверенными.
         {
             if (specializations[previous] == specializations[index]) // Исключаем дубли категорий.
             {
@@ -45,7 +45,7 @@ bool SupportAgent::canHandle(Category category) const // Полиморфная 
 
 void SupportAgent::writeTo(std::ostream& out) const // Сохраняем роль и полный набор специализаций.
 {
-    out << "AGENT\n" << getId() << '\n' << getName() << '\n' << specializations.size() << '\n';
+    out << "AGENT\n" << getId() << '\n' << getName() << '\n' << specializations.size() << '\n'; // После имени пишем число специализаций, затем их коды.
     for (Category specialization : specializations)
     {
         out << static_cast<int>(specialization) << '\n';

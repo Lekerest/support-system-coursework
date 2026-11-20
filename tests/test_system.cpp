@@ -64,7 +64,7 @@ TEST(SupportSystem, AssignmentUsesVirtualSpecializationsAndSupportsReassignment)
     EXPECT_THROW(system.assignTicket(ticket, requester), std::invalid_argument); // Обычный пользователь не может выполнять заявки.
     EXPECT_THROW(system.assignTicket(ticket, account), std::invalid_argument); // У этого исполнителя другая специализация.
     EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::New);
-    system.assignTicket(ticket, technical);
+    system.assignTicket(ticket, technical); // Сначала назначаем исполнителя с одной нужной категорией.
     EXPECT_THROW(system.assignTicket(ticket, account), std::invalid_argument); // У этого исполнителя другая специализация.
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), technical);
     system.assignTicket(ticket, both);
@@ -88,7 +88,7 @@ TEST(SupportSystem, ClassificationPreservesAssignedCompatibilityOnRejection) // 
     EXPECT_EQ(system.getTicket(ticket).getCategory(), Category::Technical);
     EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::Assigned);
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), agent);
-    system.classifyTicket(ticket, Category::Other);
+    system.classifyTicket(ticket, Category::Other); // Исполнитель поддерживает и эту категорию.
     EXPECT_EQ(system.getTicket(ticket).getCategory(), Category::Other);
 }
 
@@ -118,7 +118,7 @@ TEST(SupportSystem, LifecycleEnforcesStatusAndKeepsRejectedOperationsAtomic) // 
     EXPECT_THROW(system.classifyTicket(ticket, Category::Technical), std::logic_error);
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), agent);
     EXPECT_EQ(system.getTicket(ticket).getCategory(), Category::Technical);
-    system.reopenTicket(ticket);
+    system.reopenTicket(ticket); // Возвращаем закрытую заявку в статус «Назначена».
     EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::Assigned);
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), agent); // Исполнитель остался прежним.
     EXPECT_THROW(system.reopenTicket(ticket), std::logic_error);

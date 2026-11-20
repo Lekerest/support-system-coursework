@@ -16,7 +16,7 @@ void validateFilePath(const std::string& path) // Проверяем путь д
     {
         validateText(path, "Путь к файлу");
     }
-    catch (const std::invalid_argument& error)
+    catch (const std::invalid_argument& error) // Сообщаем об ошибке входных данных как об ошибке файла.
     {
         throw std::runtime_error(error.what());
     }
@@ -25,7 +25,7 @@ void validateFilePath(const std::string& path) // Проверяем путь д
 std::string readLine(std::istream& in) // Читаем одно поле из отдельной строки.
 {
     std::string line;
-    if (!std::getline(in, line))
+    if (!std::getline(in, line)) // Останавливаем чтение, если обязательного поля нет.
     {
         throw std::runtime_error("Не удалось прочитать поле файла");
     }
@@ -52,7 +52,7 @@ int readInteger(std::istream& in) // Преобразуем строку в це
 int readCount(std::istream& in) // Читаем количество записей.
 {
     const int count = readInteger(in);
-    if (count < 0)
+    if (count < 0) // Число записей может быть нулём или больше.
     {
         throw std::runtime_error("Отрицательное число записей");
     }
@@ -77,7 +77,7 @@ void SupportSystem::writeTo(std::ostream& out) const // Записываем д�
     {
         user->writeTo(out); // Сохраняем конкретный тип через виртуальный метод.
     }
-    out << tickets.size() << '\n';
+    out << tickets.size() << '\n'; // После пользователей пишем количество заявок и их поля.
     for (const Ticket& ticket : tickets)
     {
         out << ticket.getId() << '\n' << ticket.getRequesterId() << '\n'
@@ -98,7 +98,7 @@ void SupportSystem::saveToFile(const std::string& path) const // Сохраня�
         throw std::runtime_error("Не удалось создать временную папку. Возможно, путь уже занят");
     }
     std::error_code cleanupError;
-    try
+    try // При сбое записи или замены убираем временные файлы.
     {
         std::ofstream out(temporaryFile, std::ios::binary);
         if (!out)
@@ -130,7 +130,7 @@ void SupportSystem::saveToFile(const std::string& path) const // Сохраня�
 void SupportSystem::readUsers(std::istream& in) // Восстанавливаем пользователей и исполнителей.
 {
     const int userCount = readCount(in);
-    for (int index = 0; index < userCount; ++index)
+    for (int index = 0; index < userCount; ++index) // Читаем столько пользователей, сколько указано в файле.
     {
         const std::string type = readLine(in);
         const int id = readId(in);
@@ -139,7 +139,7 @@ void SupportSystem::readUsers(std::istream& in) // Восстанавливае�
         {
             throw std::runtime_error("Повторный номер пользователя");
         }
-        if (type == "USER")
+        if (type == "USER") // По метке создаём обычного пользователя.
         {
             users.push_back(std::make_unique<User>(id, name));
         }
@@ -157,7 +157,7 @@ void SupportSystem::readUsers(std::istream& in) // Восстанавливае�
             }
             users.push_back(std::make_unique<SupportAgent>(id, name, specializations));
         }
-        else
+        else // Других типов записей в V1 нет.
         {
             throw std::runtime_error("Неизвестный тип пользователя");
         }
@@ -171,7 +171,7 @@ void SupportSystem::readUsers(std::istream& in) // Восстанавливае�
 void SupportSystem::readTickets(std::istream& in) // Восстанавливаем заявки и проверяем их связи.
 {
     const int ticketCount = readCount(in);
-    for (int index = 0; index < ticketCount; ++index)
+    for (int index = 0; index < ticketCount; ++index) // Читаем все поля заявки в порядке записи.
     {
         const int id = readId(in);
         const int requesterId = readInteger(in);
@@ -221,11 +221,11 @@ void SupportSystem::loadFromFile(const std::string& path) // Загружаем 
             throw std::runtime_error("Лишние данные или ошибка чтения файла");
         }
     }
-    catch (const std::invalid_argument& error)
+    catch (const std::invalid_argument& error) // Сообщаем, что проверка полей загруженной записи не прошла.
     {
         throw std::runtime_error(std::string("Повреждённый файл: ") + error.what());
     }
-    catch (const std::out_of_range& error)
+    catch (const std::out_of_range& error) // Добавляем пояснение, если заявка ссылается на неизвестный номер.
     {
         throw std::runtime_error(std::string("Повреждённая ссылка в файле: ") + error.what());
     }

@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17) # Используем пройденный стан�
 set(CMAKE_CXX_STANDARD_REQUIRED ON) # Требуем поддержку выбранного стандарта.
 set(CMAKE_CXX_EXTENSIONS OFF) # Отключаем расширения компилятора.
 
-if(MSVC)
+if(MSVC) # Указываем кодировку отдельно для компилятора Visual Studio.
     add_compile_options(/utf-8) # Компилируем русский текст в UTF-8.
 endif()
 
@@ -22,6 +22,6 @@ if(BUILD_TESTS) # Подключаем тесты при включённой о
 endif()
 
 option(BUILD_GUI "Build the Qt Widgets interface" OFF) # Подключаем Qt для оконной версии.
-if(BUILD_GUI)
-    add_subdirectory(gui)
+if(BUILD_GUI) # Добавляем оконную версию только при включённой опции.
+    add_subdirectory(gui) # Подключаем настройки сборки окна и его тестов.
 endif()

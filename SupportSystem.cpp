@@ -61,7 +61,7 @@ const User* SupportSystem::findUser(int id) const // Ищем пользоват
 const User& SupportSystem::getUser(int id) const // Находим пользователя для чтения.
 {
     const User* user = findUser(id);
-    if (user == nullptr)
+    if (user == nullptr) // Преобразуем отсутствие пользователя в понятную ошибку.
     {
         throw std::out_of_range("Пользователь не найден");
     }
@@ -83,7 +83,7 @@ std::size_t SupportSystem::findTicketIndex(int id) const // Ищем позиц�
 const Ticket& SupportSystem::getTicket(int id) const // Возвращаем заявку для просмотра.
 {
     const std::size_t index = findTicketIndex(id);
-    if (index == tickets.size())
+    if (index == tickets.size()) // Поиск вернул признак отсутствующей заявки.
     {
         throw std::out_of_range("Заявка не найдена");
     }
@@ -93,7 +93,7 @@ const Ticket& SupportSystem::getTicket(int id) const // Возвращаем з�
 Ticket& SupportSystem::editTicket(int id) // Получаем заявку для изменения внутри системы.
 {
     const std::size_t index = findTicketIndex(id);
-    if (index == tickets.size())
+    if (index == tickets.size()) // Поиск вернул признак отсутствующей заявки.
     {
         throw std::out_of_range("Заявка не найдена");
     }

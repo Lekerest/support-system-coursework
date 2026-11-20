@@ -25,20 +25,20 @@
 #include <QVBoxLayout>
 #include <exception>
 
-namespace
+namespace // Вспомогательные функции нужны только в этом файле.
 {
-const Category availableCategories[] = {Category::Technical, Category::Account, Category::Other};
+const Category availableCategories[] = {Category::Technical, Category::Account, Category::Other}; // Один список категорий для таблиц и форм.
 
 void setupTable(QTableWidget& table, const QStringList& headings, int stretchColumn) // Настраиваем таблицу для просмотра и выбора строк.
 {
-    table.setColumnCount(headings.size());
+    table.setColumnCount(headings.size()); // Задаём колонки по переданным заголовкам.
     table.setHorizontalHeaderLabels(headings);
-    table.setEditTriggers(QAbstractItemView::NoEditTriggers);
+    table.setEditTriggers(QAbstractItemView::NoEditTriggers); // Запрещаем изменение данных прямо в таблице.
     table.setSelectionBehavior(QAbstractItemView::SelectRows);
-    table.setSelectionMode(QAbstractItemView::SingleSelection);
+    table.setSelectionMode(QAbstractItemView::SingleSelection); // Позволяем выбрать одну строку.
     table.setAlternatingRowColors(true);
     table.verticalHeader()->hide();
-    table.horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    table.horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents); // Учитываем содержимое колонок, одну растягиваем на свободное место.
     table.horizontalHeader()->setSectionResizeMode(stretchColumn, QHeaderView::Stretch);
 }
 
@@ -50,21 +50,21 @@ void addCategories(QComboBox& list) // Показываем название, а
     }
 }
 
-void addDialogButtons(QDialog& dialog, QFormLayout& form, const std::function<void()>& apply)
+void addDialogButtons(QDialog& dialog, QFormLayout& form, const std::function<void()>& apply) // Добавляем подтверждение и отмену для формы.
 {
     QDialogButtonBox* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
     buttons->button(QDialogButtonBox::Ok)->setText("Готово");
     buttons->button(QDialogButtonBox::Cancel)->setText("Отмена");
     form.addRow(buttons);
-    QObject::connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-    QObject::connect(buttons, &QDialogButtonBox::accepted, &dialog, [&dialog, apply]
+    QObject::connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject); // Отмена закрывает форму без применения.
+    QObject::connect(buttons, &QDialogButtonBox::accepted, &dialog, [&dialog, apply] // По кнопке «Готово» выполняем переданное действие.
     {
         try
         {
             apply(); // Закрываем форму только после успешной операции.
             dialog.accept();
         }
-        catch (const std::exception& error)
+        catch (const std::exception& error) // Показываем ошибку и оставляем форму открытой.
         {
             QMessageBox::warning(&dialog, "Проверьте данные", QString::fromUtf8(error.what()));
         }
@@ -72,7 +72,7 @@ void addDialogButtons(QDialog& dialog, QFormLayout& form, const std::function<vo
 }
 }
 
-MainWindow::MainWindow()
+MainWindow::MainWindow() // Создаём главное окно и показываем пустую систему.
 {
     setWindowTitle("Служба поддержки");
     resize(1000, 650);
@@ -84,7 +84,7 @@ MainWindow::MainWindow()
         fileDirectory = QDir::homePath(); // Начинаем в домашней папке, если папки документов нет.
     }
 
-    QWidget* content = new QWidget(this);
+    QWidget* content = new QWidget(this); // Готовим общую область для файловых кнопок и вкладок.
     QVBoxLayout* layout = new QVBoxLayout(content);
     QHBoxLayout* files = new QHBoxLayout;
     QPushButton* open = new QPushButton("Открыть файл…", content);
@@ -93,38 +93,38 @@ MainWindow::MainWindow()
     save->setObjectName("saveFile");
     files->addWidget(open);
     files->addWidget(save);
-    files->addStretch();
+    files->addStretch(); // Оставляем кнопки файлов слева.
     layout->addLayout(files);
 
-    QTabWidget* tabs = new QTabWidget(content);
+    QTabWidget* tabs = new QTabWidget(content); // Разделяем заявки и пользователей по вкладкам.
     tabs->addTab(createTicketsPage(), "Заявки");
     tabs->addTab(createUsersPage(), "Пользователи");
     layout->addWidget(tabs);
     setCentralWidget(content);
 
-    connect(open, &QPushButton::clicked, this, &MainWindow::openFile);
+    connect(open, &QPushButton::clicked, this, &MainWindow::openFile); // Связываем файловые кнопки с диалогами.
     connect(save, &QPushButton::clicked, this, &MainWindow::saveFile);
     refreshUsers();
     refreshTickets();
 }
 
-QWidget* MainWindow::createTicketsPage()
+QWidget* MainWindow::createTicketsPage() // Собираем таблицу, карточку и кнопки заявки.
 {
     QWidget* page = new QWidget;
     QVBoxLayout* layout = new QVBoxLayout(page);
-    QHBoxLayout* createRow = new QHBoxLayout;
+    QHBoxLayout* createRow = new QHBoxLayout; // Размещаем кнопку новой заявки над таблицей.
     QPushButton* create = new QPushButton("Новая заявка…", page);
     create->setObjectName("newTicket");
     createRow->addWidget(create);
     createRow->addStretch();
     layout->addLayout(createRow);
 
-    tickets = new QTableWidget(page);
+    tickets = new QTableWidget(page); // Список заявок занимает свободное место на вкладке.
     tickets->setObjectName("tickets");
     setupTable(*tickets, {"№", "Тема", "Категория", "Статус", "Исполнитель"}, 1);
     layout->addWidget(tickets, 1);
 
-    layout->addWidget(new QLabel("Карточка заявки", page));
+    layout->addWidget(new QLabel("Карточка заявки", page)); // Под таблицей показываем данные выбранной заявки.
     details = new QPlainTextEdit(page);
     details->setReadOnly(true);
     details->setMaximumHeight(150); // Оставляем место для статуса, исполнителя и описания.
@@ -145,12 +145,12 @@ QWidget* MainWindow::createTicketsPage()
     actions->addWidget(classifyButton);
     actions->addWidget(assignButton);
     actions->addWidget(unassignButton);
-    actions->addStretch();
+    actions->addStretch(); // Отделяем кнопки этапов работы от кнопок назначения.
     actions->addWidget(startButton);
     actions->addWidget(closeOrReopenButton);
     layout->addLayout(actions);
 
-    connect(tickets, &QTableWidget::itemSelectionChanged, this, &MainWindow::updateTicketDetails);
+    connect(tickets, &QTableWidget::itemSelectionChanged, this, &MainWindow::updateTicketDetails); // При выборе другой строки обновляем карточку и кнопки.
     connect(create, &QPushButton::clicked, this, &MainWindow::registerTicket);
     connect(classifyButton, &QPushButton::clicked, this, &MainWindow::classifyTicket);
     connect(assignButton, &QPushButton::clicked, this, &MainWindow::assignTicket);
@@ -162,7 +162,7 @@ QWidget* MainWindow::createTicketsPage()
     {
         runTicketAction([this](int id) { system.startTicket(id); });
     });
-    connect(closeOrReopenButton, &QPushButton::clicked, this, [this]
+    connect(closeOrReopenButton, &QPushButton::clicked, this, [this] // Одна кнопка закрывает или открывает заявку по её статусу.
     {
         runTicketAction([this](int id)
         {
@@ -179,7 +179,7 @@ QWidget* MainWindow::createTicketsPage()
     return page;
 }
 
-QWidget* MainWindow::createUsersPage()
+QWidget* MainWindow::createUsersPage() // Собираем кнопки добавления и список пользователей.
 {
     QWidget* page = new QWidget;
     QVBoxLayout* layout = new QVBoxLayout(page);
@@ -190,15 +190,15 @@ QWidget* MainWindow::createUsersPage()
     agent->setObjectName("addAgent");
     actions->addWidget(user);
     actions->addWidget(agent);
-    actions->addStretch();
+    actions->addStretch(); // Отделяем кнопки этапов работы от кнопок назначения.
     layout->addLayout(actions);
 
-    users = new QTableWidget(page);
+    users = new QTableWidget(page); // Показываем номер, имя, роль и специализации.
     users->setObjectName("users");
     setupTable(*users, {"№", "Имя", "Роль", "Специализации"}, 1);
     layout->addWidget(users);
-    connect(user, &QPushButton::clicked, this, [this] { addUser(false); });
-    connect(agent, &QPushButton::clicked, this, [this] { addUser(true); });
+    connect(user, &QPushButton::clicked, this, [this] { addUser(false); }); // Открываем общую форму в режиме пользователя.
+    connect(agent, &QPushButton::clicked, this, [this] { addUser(true); }); // Открываем ту же форму со специализациями.
     return page;
 }
 
@@ -218,12 +218,12 @@ void MainWindow::refreshTickets(int ticketId) // Перечитываем зая
             const QString assignee = ticket.getAssigneeId() == 0 ? QString("—")
                 : QString::fromStdString(system.getUser(ticket.getAssigneeId()).getName());
             tickets->setItem(row, 4, new QTableWidgetItem(assignee));
-            if (ticket.getId() == ticketId)
+            if (ticket.getId() == ticketId) // Восстанавливаем выделение по номеру заявки.
             {
                 tickets->selectRow(row);
             }
         }
-        if (tickets->currentRow() < 0 && tickets->rowCount() > 0)
+        if (tickets->currentRow() < 0 && tickets->rowCount() > 0) // Выбираем первую заявку, если прежняя строка не найдена.
         {
             tickets->selectRow(0);
         }
@@ -231,7 +231,7 @@ void MainWindow::refreshTickets(int ticketId) // Перечитываем зая
     updateTicketDetails();
 }
 
-void MainWindow::refreshUsers()
+void MainWindow::refreshUsers() // Заново заполняем список пользователей из модели.
 {
     users->setRowCount(0);
     for (const User* user : system.getUsers())
@@ -244,7 +244,7 @@ void MainWindow::refreshUsers()
                 specializations.append(QString::fromStdString(categoryName(category)));
             }
         }
-        const int row = users->rowCount();
+        const int row = users->rowCount(); // Добавляем строку после сбора специализаций.
         users->insertRow(row);
         users->setItem(row, 0, new QTableWidgetItem(QString::number(user->getId())));
         users->setItem(row, 1, new QTableWidgetItem(QString::fromStdString(user->getName())));
@@ -253,16 +253,16 @@ void MainWindow::refreshUsers()
     }
 }
 
-int MainWindow::selectedTicketId() const
+int MainWindow::selectedTicketId() const // Читаем номер заявки из первой колонки выбранной строки.
 {
     QTableWidgetItem* number = tickets->item(tickets->currentRow(), 0);
     return number == nullptr ? 0 : number->text().toInt(); // Ноль означает, что заявка не выбрана.
 }
 
-void MainWindow::updateTicketDetails()
+void MainWindow::updateTicketDetails() // Обновляем карточку и доступные кнопки.
 {
     const int id = selectedTicketId();
-    if (id == 0)
+    if (id == 0) // Без выбранной строки очищаем карточку и отключаем действия.
     {
         details->clear();
         classifyButton->setEnabled(false);
@@ -282,7 +282,7 @@ void MainWindow::updateTicketDetails()
         .arg(QString::fromStdString(system.getUser(ticket.getRequesterId()).getName()),
              QString::fromStdString(ticket.getTitle()), QString::fromStdString(statusName(status)),
              assignee, QString::fromStdString(ticket.getDescription())));
-    classifyButton->setEnabled(ticket.isBeforeStart());
+    classifyButton->setEnabled(ticket.isBeforeStart()); // Разрешаем действия по текущему статусу заявки.
     assignButton->setEnabled(ticket.isBeforeStart());
     unassignButton->setEnabled(status == Status::Assigned);
     startButton->setEnabled(status == Status::Assigned);
@@ -290,7 +290,7 @@ void MainWindow::updateTicketDetails()
     closeOrReopenButton->setEnabled(status == Status::InProgress || status == Status::Closed);
 }
 
-void MainWindow::addUser(bool agent)
+void MainWindow::addUser(bool agent) // Открываем форму добавления пользователя или исполнителя.
 {
     QDialog dialog(this);
     dialog.setWindowTitle(agent ? "Добавить исполнителя" : "Добавить пользователя");
@@ -316,7 +316,7 @@ void MainWindow::addUser(bool agent)
             system.addUser(name.text().toStdString());
             return;
         }
-        std::vector<Category> categories;
+        std::vector<Category> categories; // Собираем отмеченные специализации перед добавлением исполнителя.
         if (technical.isChecked())
         {
             categories.push_back(Category::Technical);
@@ -333,14 +333,14 @@ void MainWindow::addUser(bool agent)
     });
     if (dialog.exec() == QDialog::Accepted)
     {
-        refreshUsers();
+        refreshUsers(); // Выводим обновлённый список пользователей.
     }
 }
 
-void MainWindow::registerTicket()
+void MainWindow::registerTicket() // Собираем данные новой заявки в диалоге.
 {
     const std::vector<const User*> authors = system.getUsers();
-    if (authors.empty())
+    if (authors.empty()) // Подсказываем, где добавить первого автора.
     {
         QMessageBox::information(this, "Нет авторов", "Добавьте пользователя на вкладке «Пользователи».");
         return;
@@ -350,7 +350,7 @@ void MainWindow::registerTicket()
     dialog.setMinimumWidth(430);
     QFormLayout form(&dialog);
     QComboBox author(&dialog);
-    for (const User* user : authors)
+    for (const User* user : authors) // Показываем имя и номер, сохраняем номер в данных пункта.
     {
         author.addItem(QString("%1 · %2").arg(user->getId()).arg(QString::fromStdString(user->getName())), user->getId());
     }
@@ -373,11 +373,11 @@ void MainWindow::registerTicket()
     });
     if (dialog.exec() == QDialog::Accepted)
     {
-        refreshTickets(ticketId);
+        refreshTickets(ticketId); // После регистрации выделяем новую заявку.
     }
 }
 
-void MainWindow::classifyTicket()
+void MainWindow::classifyTicket() // Открываем форму смены категории выбранной заявки.
 {
     const int id = selectedTicketId();
     if (id == 0)
@@ -389,7 +389,7 @@ void MainWindow::classifyTicket()
     QFormLayout form(&dialog);
     QComboBox category(&dialog);
     addCategories(category);
-    category.setCurrentIndex(category.findData(static_cast<int>(system.getTicket(id).getCategory())));
+    category.setCurrentIndex(category.findData(static_cast<int>(system.getTicket(id).getCategory()))); // Начинаем с текущей категории заявки.
     form.addRow("Категория:", &category);
     addDialogButtons(dialog, form, [&] { system.classifyTicket(id, categoryFromInt(category.currentData().toInt())); });
     if (dialog.exec() == QDialog::Accepted)
@@ -398,7 +398,7 @@ void MainWindow::classifyTicket()
     }
 }
 
-void MainWindow::assignTicket()
+void MainWindow::assignTicket() // Открываем форму назначения исполнителя.
 {
     const int id = selectedTicketId();
     if (id == 0)
@@ -417,13 +417,13 @@ void MainWindow::assignTicket()
             agent.addItem(QString("%1 · %2").arg(user->getId()).arg(QString::fromStdString(user->getName())), user->getId());
         }
     }
-    if (agent.count() == 0)
+    if (agent.count() == 0) // Подсказываем, где добавить исполнителя нужной категории.
     {
         QMessageBox::information(this, "Нет исполнителей", "Добавьте исполнителя с нужной специализацией во вкладке «Пользователи».");
         return;
     }
     const int current = agent.findData(ticket.getAssigneeId());
-    if (current >= 0)
+    if (current >= 0) // В списке сразу выделяем текущего исполнителя, если он есть.
     {
         agent.setCurrentIndex(current);
     }
@@ -435,7 +435,7 @@ void MainWindow::assignTicket()
     }
 }
 
-void MainWindow::runTicketAction(const std::function<void(int)>& action)
+void MainWindow::runTicketAction(const std::function<void(int)>& action) // Выполняем действие кнопки над выбранной заявкой.
 {
     const int id = selectedTicketId();
     if (id == 0)
@@ -444,7 +444,7 @@ void MainWindow::runTicketAction(const std::function<void(int)>& action)
     }
     try
     {
-        action(id);
+        action(id); // Вызываем операцию модели перед обновлением таблицы.
         refreshTickets(id);
     }
     catch (const std::exception& error)
@@ -453,17 +453,17 @@ void MainWindow::runTicketAction(const std::function<void(int)>& action)
     }
 }
 
-QFileDialog* MainWindow::createFileDialog(const QString& title)
+QFileDialog* MainWindow::createFileDialog(const QString& title) // Готовим общий диалог открытия и сохранения.
 {
     QFileDialog* dialog = new QFileDialog(this);
     dialog->setOption(QFileDialog::DontUseNativeDialog); // Показываем форму Qt внутри приложения.
     dialog->setAttribute(Qt::WA_DeleteOnClose); // Qt удалит диалог после закрытия.
     dialog->setWindowTitle(title);
-    dialog->setDirectory(fileDirectory);
+    dialog->setDirectory(fileDirectory); // Сразу открываем последнюю использованную папку.
     return dialog;
 }
 
-void MainWindow::saveFile()
+void MainWindow::saveFile() // Предлагаем имя файла и подтверждаем путь в диалоге.
 {
     QFileDialog* dialog = createFileDialog("Сохранить данные");
     dialog->setAcceptMode(QFileDialog::AcceptSave);
@@ -483,7 +483,7 @@ void MainWindow::saveFile()
     dialog->QDialog::open(); // Главное окно продолжает обрабатывать события.
 }
 
-void MainWindow::saveToPath(const QString& path)
+void MainWindow::saveToPath(const QString& path) // Сохраняем данные и сообщаем результат в окне.
 {
     try
     {
@@ -497,7 +497,7 @@ void MainWindow::saveToPath(const QString& path)
     }
 }
 
-void MainWindow::openFile()
+void MainWindow::openFile() // Предлагаем выбрать существующий файл.
 {
     QFileDialog* dialog = createFileDialog("Открыть данные");
     dialog->setFileMode(QFileDialog::ExistingFile);
@@ -515,7 +515,7 @@ void MainWindow::openFile()
     dialog->QDialog::open();
 }
 
-void MainWindow::loadFromPath(const QString& path)
+void MainWindow::loadFromPath(const QString& path) // Подтверждаем замену данных и обновляем обе таблицы.
 {
     if (!system.getUsers().empty() && QMessageBox::question(this, "Загрузка данных", "Загрузка заменит текущие данные. Продолжить?")
         != QMessageBox::Yes)
@@ -524,9 +524,9 @@ void MainWindow::loadFromPath(const QString& path)
     }
     try
     {
-        system.loadFromFile(QFile::encodeName(path).toStdString());
+        system.loadFromFile(QFile::encodeName(path).toStdString()); // Модель проверяет содержимое файла до замены данных.
         fileDirectory = QFileInfo(path).absolutePath();
-        refreshUsers();
+        refreshUsers(); // Показываем загруженных пользователей и заявки.
         refreshTickets();
         statusBar()->showMessage("Загружено: " + QDir::toNativeSeparators(path));
     }

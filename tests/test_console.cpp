@@ -184,3 +184,20 @@ TEST(ConsoleTest, NoMatchingAgentShowsHintAndStillPromptsForAssignee) // Про�
     EXPECT_NE(messages.find("Пользователь не поддерживает категорию заявки"), std::string::npos);
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), 0);
 }
+
+TEST(ConsoleTest, ReopensClosedTicketFromMenu) // Проверяем повторное открытие через команду 12.
+{
+    SupportSystem system;
+    const int author = system.addUser("Иван");
+    const int agent = system.addAgent("Анна", {Category::Technical});
+    const int ticket = system.registerTicket(author, "Принтер", "Не печатает", Category::Technical);
+    system.assignTicket(ticket, agent);
+    system.startTicket(ticket);
+    system.closeTicket(ticket);
+
+    std::istringstream input("12\n1\n6\n1\n0\n");
+    std::ostringstream output;
+    runConsole(system, input, output);
+    EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::Assigned);
+    EXPECT_NE(output.str().find("Исполнитель: Анна (#2)"), std::string::npos);
+}

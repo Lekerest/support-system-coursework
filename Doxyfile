@@ -4,7 +4,7 @@ OUTPUT_LANGUAGE        = Russian
 OUTPUT_DIRECTORY       = docs
 
 # Читаем главную страницу и объявления из заголовков.
-INPUT                  = Overview.dox Console.h Types.h User.h SupportAgent.h Ticket.h SupportSystem.h
+INPUT                  = Overview.dox Console.h Types.h User.h SupportAgent.h Ticket.h SupportSystem.h gui/MainWindow.h
 GENERATE_LATEX         = NO
 
 # Graphviz рисует наследование и связи классов в формате SVG.

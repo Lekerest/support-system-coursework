@@ -101,6 +101,7 @@ TEST(SupportSystem, LifecycleEnforcesStatusAndKeepsRejectedOperationsAtomic) // 
     EXPECT_THROW(system.unassignTicket(ticket), std::logic_error);
     EXPECT_THROW(system.startTicket(ticket), std::logic_error);
     EXPECT_THROW(system.closeTicket(ticket), std::logic_error);
+    EXPECT_THROW(system.reopenTicket(ticket), std::logic_error); // Новая заявка ещё ни разу не закрывалась.
     system.assignTicket(ticket, agent);
     EXPECT_THROW(system.closeTicket(ticket), std::logic_error);
     system.startTicket(ticket);
@@ -109,6 +110,7 @@ TEST(SupportSystem, LifecycleEnforcesStatusAndKeepsRejectedOperationsAtomic) // 
     EXPECT_THROW(system.assignTicket(ticket, agent), std::logic_error);
     EXPECT_THROW(system.unassignTicket(ticket), std::logic_error);
     EXPECT_THROW(system.startTicket(ticket), std::logic_error);
+    EXPECT_THROW(system.reopenTicket(ticket), std::logic_error); // Работа уже идёт.
     system.closeTicket(ticket);
     EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::Closed);
     EXPECT_THROW(system.closeTicket(ticket), std::logic_error);
@@ -116,4 +118,11 @@ TEST(SupportSystem, LifecycleEnforcesStatusAndKeepsRejectedOperationsAtomic) // 
     EXPECT_THROW(system.classifyTicket(ticket, Category::Technical), std::logic_error);
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), agent);
     EXPECT_EQ(system.getTicket(ticket).getCategory(), Category::Technical);
+    system.reopenTicket(ticket);
+    EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::Assigned);
+    EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), agent); // Исполнитель остался прежним.
+    EXPECT_THROW(system.reopenTicket(ticket), std::logic_error);
+    system.startTicket(ticket);
+    system.closeTicket(ticket);
+    EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::Closed);
 }

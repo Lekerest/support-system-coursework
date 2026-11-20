@@ -117,3 +117,12 @@ void Ticket::close() // Завершаем только выполняемую �
     }
     status = Status::Closed;
 }
+
+void Ticket::reopen() // Открываем снова только закрытую заявку.
+{
+    if (status != Status::Closed)
+    {
+        throw std::logic_error("Повторно открыть можно только закрытую заявку");
+    }
+    status = Status::Assigned; // Оставляем прежнего исполнителя, работу можно начать заново.
+}

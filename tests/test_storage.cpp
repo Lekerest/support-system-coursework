@@ -315,7 +315,7 @@ TEST_F(StorageTest, OccupiedTemporaryPathPreservesOriginalFileAndExistingObject)
 TEST_F(StorageTest, RestoresSavedUsersFromMenu) // Через меню сохраняем и загружаем список пользователей.
 {
     SupportSystem system;
-    std::istringstream input("1\nАнна\n12\n" + path + "\n1\nИван\n13\n" + path + "\n0\n");
+    std::istringstream input("1\nАнна\n13\n" + path + "\n1\nИван\n14\n" + path + "\n0\n");
     std::ostringstream output;
     runConsole(system, input, output);
     ASSERT_EQ(system.getUsers().size(), 1U); // В сохранении был только один пользователь.

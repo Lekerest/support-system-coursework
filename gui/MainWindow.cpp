@@ -5,8 +5,10 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QDir>
 #include <QFile>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -16,6 +18,7 @@
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSignalBlocker>
+#include <QStandardPaths>
 #include <QStatusBar>
 #include <QTabWidget>
 #include <QTableWidget>
@@ -75,6 +78,12 @@ MainWindow::MainWindow()
     resize(1000, 650);
     setMinimumSize(820, 510);
 
+    fileDirectory = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+    if (fileDirectory.isEmpty() || !QDir(fileDirectory).exists())
+    {
+        fileDirectory = QDir::homePath(); // Начинаем в домашней папке, если папки документов нет.
+    }
+
     QWidget* content = new QWidget(this);
     QVBoxLayout* layout = new QVBoxLayout(content);
     QHBoxLayout* files = new QHBoxLayout;
@@ -118,7 +127,7 @@ QWidget* MainWindow::createTicketsPage()
     layout->addWidget(new QLabel("Карточка заявки", page));
     details = new QPlainTextEdit(page);
     details->setReadOnly(true);
-    details->setMaximumHeight(115);
+    details->setMaximumHeight(150); // Оставляем место для статуса, исполнителя и описания.
     details->setPlaceholderText("Выберите заявку в таблице.");
     layout->addWidget(details);
 
@@ -127,18 +136,18 @@ QWidget* MainWindow::createTicketsPage()
     assignButton = new QPushButton("Назначить…", page);
     unassignButton = new QPushButton("Снять назначение", page);
     startButton = new QPushButton("Начать работу", page);
-    closeButton = new QPushButton("Закрыть заявку", page);
+    closeOrReopenButton = new QPushButton("Закрыть заявку", page);
     classifyButton->setObjectName("classify");
     assignButton->setObjectName("assign");
     unassignButton->setObjectName("unassign");
     startButton->setObjectName("start");
-    closeButton->setObjectName("closeTicket");
+    closeOrReopenButton->setObjectName("closeTicket");
     actions->addWidget(classifyButton);
     actions->addWidget(assignButton);
     actions->addWidget(unassignButton);
     actions->addStretch();
     actions->addWidget(startButton);
-    actions->addWidget(closeButton);
+    actions->addWidget(closeOrReopenButton);
     layout->addLayout(actions);
 
     connect(tickets, &QTableWidget::itemSelectionChanged, this, &MainWindow::updateTicketDetails);
@@ -153,9 +162,19 @@ QWidget* MainWindow::createTicketsPage()
     {
         runTicketAction([this](int id) { system.startTicket(id); });
     });
-    connect(closeButton, &QPushButton::clicked, this, [this]
+    connect(closeOrReopenButton, &QPushButton::clicked, this, [this]
     {
-        runTicketAction([this](int id) { system.closeTicket(id); });
+        runTicketAction([this](int id)
+        {
+            if (system.getTicket(id).getStatus() == Status::Closed)
+            {
+                system.reopenTicket(id);
+            }
+            else
+            {
+                system.closeTicket(id);
+            }
+        });
     });
     return page;
 }
@@ -250,36 +269,43 @@ void MainWindow::updateTicketDetails()
         assignButton->setEnabled(false);
         unassignButton->setEnabled(false);
         startButton->setEnabled(false);
-        closeButton->setEnabled(false);
+        closeOrReopenButton->setText("Закрыть заявку");
+        closeOrReopenButton->setEnabled(false);
         return;
     }
     const Ticket& ticket = system.getTicket(id);
     const Status status = ticket.getStatus();
-    details->setPlainText(QString("Автор: %1\nТема: %2\n\n%3")
+    const int assigneeId = ticket.getAssigneeId();
+    const QString assignee = assigneeId == 0 ? QString("не назначен")
+        : QString::fromStdString(system.getUser(assigneeId).getName());
+    details->setPlainText(QString("Автор: %1\nТема: %2\nСтатус: %3\nИсполнитель: %4\n\nОписание: %5")
         .arg(QString::fromStdString(system.getUser(ticket.getRequesterId()).getName()),
-             QString::fromStdString(ticket.getTitle()), QString::fromStdString(ticket.getDescription())));
+             QString::fromStdString(ticket.getTitle()), QString::fromStdString(statusName(status)),
+             assignee, QString::fromStdString(ticket.getDescription())));
     classifyButton->setEnabled(ticket.isBeforeStart());
     assignButton->setEnabled(ticket.isBeforeStart());
     unassignButton->setEnabled(status == Status::Assigned);
     startButton->setEnabled(status == Status::Assigned);
-    closeButton->setEnabled(status == Status::InProgress);
+    closeOrReopenButton->setText(status == Status::Closed ? "Открыть снова" : "Закрыть заявку");
+    closeOrReopenButton->setEnabled(status == Status::InProgress || status == Status::Closed);
 }
 
 void MainWindow::addUser(bool agent)
 {
     QDialog dialog(this);
     dialog.setWindowTitle(agent ? "Добавить исполнителя" : "Добавить пользователя");
+    dialog.setMinimumWidth(360);
     QFormLayout form(&dialog);
     QLineEdit name(&dialog);
     name.setObjectName("name");
     form.addRow("Имя:", &name);
-    QCheckBox technical("Техническая", &dialog);
-    QCheckBox account("Учётная запись", &dialog);
-    QCheckBox other("Другое", &dialog);
+    QCheckBox technical("Техническая");
+    QCheckBox account("Учётная запись");
+    QCheckBox other("Другое");
     technical.setObjectName("technical");
     if (agent)
     {
-        form.addRow("Специализации:", &technical);
+        form.addRow("Специализации:", &technical); // Только здесь Qt добавляет флажки в диалог.
         form.addRow("", &account);
         form.addRow("", &other);
     }
@@ -427,17 +453,43 @@ void MainWindow::runTicketAction(const std::function<void(int)>& action)
     }
 }
 
+QFileDialog* MainWindow::createFileDialog(const QString& title)
+{
+    QFileDialog* dialog = new QFileDialog(this);
+    dialog->setOption(QFileDialog::DontUseNativeDialog); // Показываем форму Qt внутри приложения.
+    dialog->setAttribute(Qt::WA_DeleteOnClose); // Qt удалит диалог после закрытия.
+    dialog->setWindowTitle(title);
+    dialog->setDirectory(fileDirectory);
+    return dialog;
+}
+
 void MainWindow::saveFile()
 {
-    const QString path = QFileDialog::getSaveFileName(this, "Сохранить данные", "заявки.txt", "Текстовые файлы (*.txt);;Все файлы (*)");
-    if (path.isEmpty())
+    QFileDialog* dialog = createFileDialog("Сохранить данные");
+    dialog->setAcceptMode(QFileDialog::AcceptSave);
+    dialog->setNameFilters({"Текстовые файлы (*.txt)", "Все файлы (*)"});
+    dialog->setDefaultSuffix("txt");
+    dialog->selectFile("заявки.txt");
+    dialog->setLabelText(QFileDialog::Accept, "Сохранить");
+    dialog->setLabelText(QFileDialog::Reject, "Отмена");
+    connect(dialog, &QDialog::accepted, this, [this, dialog]
     {
-        return;
-    }
+        const QString path = dialog->selectedFiles().value(0);
+        if (!path.isEmpty())
+        {
+            saveToPath(path);
+        }
+    });
+    dialog->QDialog::open(); // Главное окно продолжает обрабатывать события.
+}
+
+void MainWindow::saveToPath(const QString& path)
+{
     try
     {
         system.saveToFile(QFile::encodeName(path).toStdString()); // Используем тот же формат V1, что и в консоли.
-        statusBar()->showMessage("Данные сохранены", 5000);
+        fileDirectory = QFileInfo(path).absolutePath();
+        statusBar()->showMessage("Сохранено: " + QDir::toNativeSeparators(path));
     }
     catch (const std::exception& error)
     {
@@ -447,11 +499,24 @@ void MainWindow::saveFile()
 
 void MainWindow::openFile()
 {
-    const QString path = QFileDialog::getOpenFileName(this, "Открыть данные", {}, "Текстовые файлы (*.txt);;Все файлы (*)");
-    if (path.isEmpty())
+    QFileDialog* dialog = createFileDialog("Открыть данные");
+    dialog->setFileMode(QFileDialog::ExistingFile);
+    dialog->setNameFilter("Все файлы (*)"); // Показываем и сохранения без расширения.
+    dialog->setLabelText(QFileDialog::Accept, "Открыть");
+    dialog->setLabelText(QFileDialog::Reject, "Отмена");
+    connect(dialog, &QDialog::accepted, this, [this, dialog]
     {
-        return;
-    }
+        const QString path = dialog->selectedFiles().value(0);
+        if (!path.isEmpty())
+        {
+            loadFromPath(path);
+        }
+    });
+    dialog->QDialog::open();
+}
+
+void MainWindow::loadFromPath(const QString& path)
+{
     if (!system.getUsers().empty() && QMessageBox::question(this, "Загрузка данных", "Загрузка заменит текущие данные. Продолжить?")
         != QMessageBox::Yes)
     {
@@ -460,9 +525,10 @@ void MainWindow::openFile()
     try
     {
         system.loadFromFile(QFile::encodeName(path).toStdString());
+        fileDirectory = QFileInfo(path).absolutePath();
         refreshUsers();
         refreshTickets();
-        statusBar()->showMessage("Данные загружены", 5000);
+        statusBar()->showMessage("Загружено: " + QDir::toNativeSeparators(path));
     }
     catch (const std::exception& error)
     {

@@ -162,3 +162,8 @@ void SupportSystem::closeTicket(int ticketId) // Закрываем выполн
 {
     editTicket(ticketId).close();
 }
+
+void SupportSystem::reopenTicket(int ticketId) // Находим заявку и открываем её снова.
+{
+    editTicket(ticketId).reopen();
+}

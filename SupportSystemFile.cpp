@@ -8,7 +8,7 @@
 #include <stdexcept>
 #include <system_error>
 
-namespace
+namespace // Функции чтения используются только в этом файле.
 {
 void validateFilePath(const std::string& path) // Проверяем путь до обращения к файловой системе.
 {
@@ -22,7 +22,7 @@ void validateFilePath(const std::string& path) // Проверяем путь д
     }
 }
 
-std::string readLine(std::istream& in)
+std::string readLine(std::istream& in) // Читаем одно поле из отдельной строки.
 {
     std::string line;
     if (!std::getline(in, line))
@@ -32,7 +32,7 @@ std::string readLine(std::istream& in)
     return line;
 }
 
-int readInteger(std::istream& in)
+int readInteger(std::istream& in) // Преобразуем строку в целое число.
 {
     const std::string line = readLine(in);
     std::istringstream parser(line);
@@ -41,15 +41,15 @@ int readInteger(std::istream& in)
     {
         throw std::runtime_error("Некорректное число в файле");
     }
-    parser >> std::ws;
-    if (!parser.eof())
+    parser >> std::ws; // Пропускаем пробелы после числа.
+    if (!parser.eof()) // Отклоняем строку, если после числа остались символы.
     {
         throw std::runtime_error("Лишние символы после числа");
     }
     return value;
 }
 
-int readCount(std::istream& in)
+int readCount(std::istream& in) // Читаем количество записей.
 {
     const int count = readInteger(in);
     if (count < 0)
@@ -59,7 +59,7 @@ int readCount(std::istream& in)
     return count;
 }
 
-int readId(std::istream& in)
+int readId(std::istream& in) // Читаем номер пользователя или заявки.
 {
     const int id = readInteger(in);
     if (id <= 0 || id == std::numeric_limits<int>::max()) // Оставляем место для следующего ID.
@@ -72,7 +72,7 @@ int readId(std::istream& in)
 
 void SupportSystem::writeTo(std::ostream& out) const // Записываем данные в формате V1.
 {
-    out << "SUPPORT_SYSTEM_V1\n" << users.size() << '\n';
+    out << "SUPPORT_SYSTEM_V1\n" << users.size() << '\n'; // В начале файла пишем версию и количество пользователей.
     for (const std::unique_ptr<User>& user : users)
     {
         user->writeTo(out); // Сохраняем конкретный тип через виртуальный метод.
@@ -90,7 +90,7 @@ void SupportSystem::writeTo(std::ostream& out) const // Записываем д�
 void SupportSystem::saveToFile(const std::string& path) const // Сохраняем через временный файл.
 {
     validateFilePath(path);
-    const std::filesystem::path temporaryDirectory = path + ".tmp";
+    const std::filesystem::path temporaryDirectory = path + ".tmp"; // Задаём путь к временной папке рядом с файлом сохранения.
     const std::filesystem::path temporaryFile = temporaryDirectory / "state.txt";
     std::error_code directoryError;
     if (!std::filesystem::create_directory(temporaryDirectory, directoryError)) // Только один процесс может создать эту папку.
@@ -105,7 +105,7 @@ void SupportSystem::saveToFile(const std::string& path) const // Сохраня�
         {
             throw std::runtime_error("Не удалось открыть временный файл");
         }
-        writeTo(out);
+        writeTo(out); // Записываем пользователей и заявки во временный файл.
         out.close(); // Проверяем также отложенную запись при закрытии.
         if (!out)
         {
@@ -120,14 +120,14 @@ void SupportSystem::saveToFile(const std::string& path) const // Сохраня�
     }
     catch (...)
     {
-        std::filesystem::remove(temporaryFile, cleanupError);
+        std::filesystem::remove(temporaryFile, cleanupError); // При ошибке убираем незавершённый файл.
         std::filesystem::remove(temporaryDirectory, cleanupError);
         throw; // Сохраняем исходную причину ошибки.
     }
     std::filesystem::remove(temporaryDirectory, cleanupError); // После переименования папка пуста.
 }
 
-void SupportSystem::readUsers(std::istream& in)
+void SupportSystem::readUsers(std::istream& in) // Восстанавливаем пользователей и исполнителей.
 {
     const int userCount = readCount(in);
     for (int index = 0; index < userCount; ++index)
@@ -135,7 +135,7 @@ void SupportSystem::readUsers(std::istream& in)
         const std::string type = readLine(in);
         const int id = readId(in);
         const std::string name = readLine(in);
-        if (findUser(id) != nullptr)
+        if (findUser(id) != nullptr) // Двух пользователей с одним номером быть не должно.
         {
             throw std::runtime_error("Повторный номер пользователя");
         }
@@ -143,7 +143,7 @@ void SupportSystem::readUsers(std::istream& in)
         {
             users.push_back(std::make_unique<User>(id, name));
         }
-        else if (type == "AGENT")
+        else if (type == "AGENT") // У исполнителя после имени записаны его категории.
         {
             const int categoryCount = readCount(in);
             if (categoryCount == 0 || categoryCount > 3) // Специализации выбираются из трёх категорий.
@@ -163,12 +163,12 @@ void SupportSystem::readUsers(std::istream& in)
         }
         if (id >= nextUserId)
         {
-            nextUserId = id + 1;
+            nextUserId = id + 1; // Продолжаем выдавать номера после наибольшего загруженного.
         }
     }
 }
 
-void SupportSystem::readTickets(std::istream& in)
+void SupportSystem::readTickets(std::istream& in) // Восстанавливаем заявки и проверяем их связи.
 {
     const int ticketCount = readCount(in);
     for (int index = 0; index < ticketCount; ++index)
@@ -180,20 +180,20 @@ void SupportSystem::readTickets(std::istream& in)
         const Category category = categoryFromInt(readInteger(in));
         const Status status = statusFromInt(readInteger(in));
         const int assigneeId = readInteger(in);
-        if (findTicketIndex(id) != tickets.size())
+        if (findTicketIndex(id) != tickets.size()) // У каждой заявки должен быть свой номер.
         {
             throw std::runtime_error("Повторный номер заявки");
         }
         const Ticket ticket(id, requesterId, title, description, category, status, assigneeId);
         getUser(requesterId); // Автор должен присутствовать в загруженных пользователях.
-        if (status != Status::New && !getUser(assigneeId).canHandle(category)) // Проверяем назначение для всех рабочих статусов.
+        if (status != Status::New && !getUser(assigneeId).canHandle(category)) // Проверяем исполнителя у всех заявок, кроме новых.
         {
             throw std::runtime_error("Исполнитель не поддерживает категорию заявки");
         }
-        tickets.push_back(ticket);
+        tickets.push_back(ticket); // Добавляем заявку после проверки автора и исполнителя.
         if (id >= nextTicketId)
         {
-            nextTicketId = id + 1;
+            nextTicketId = id + 1; // Следующая заявка получит свободный номер.
         }
     }
 }

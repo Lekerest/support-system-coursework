@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.16) # Задаём минимальную версию CMake.
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE BOOL "Export compiler commands for the editor") # Записываем флаги и пути к заголовкам для редактора.
 project(SupportSystem LANGUAGES CXX) # Создаём проект системы поддержки.
 
 set(CMAKE_CXX_STANDARD 17) # Используем пройденный стандарт C++17.

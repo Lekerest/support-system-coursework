@@ -23,42 +23,42 @@ Ticket::Ticket(int id, int requesterId, const std::string& title, const std::str
     }
 }
 
-int Ticket::getId() const
+int Ticket::getId() const // Возвращаем номер заявки.
 {
     return id;
 }
 
-int Ticket::getRequesterId() const
+int Ticket::getRequesterId() const // Возвращаем номер автора.
 {
     return requesterId;
 }
 
-const std::string& Ticket::getTitle() const
+const std::string& Ticket::getTitle() const // Читаем тему без копирования строки.
 {
     return title;
 }
 
-const std::string& Ticket::getDescription() const
+const std::string& Ticket::getDescription() const // Читаем описание без копирования строки.
 {
     return description;
 }
 
-Category Ticket::getCategory() const
+Category Ticket::getCategory() const // Возвращаем категорию заявки.
 {
     return category;
 }
 
-Status Ticket::getStatus() const
+Status Ticket::getStatus() const // Возвращаем текущий статус.
 {
     return status;
 }
 
-int Ticket::getAssigneeId() const
+int Ticket::getAssigneeId() const // Возвращаем номер исполнителя или 0.
 {
     return assigneeId;
 }
 
-bool Ticket::isBeforeStart() const
+bool Ticket::isBeforeStart() const // Проверяем, что выполнение ещё не началось.
 {
     return status == Status::New || status == Status::Assigned;
 }

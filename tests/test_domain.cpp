@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-TEST(DomainTypes, ConvertsKnownCodesAndRejectsUnknownEnums)
+TEST(DomainTypes, ConvertsKnownCodesAndRejectsUnknownEnums) // Проверяем числовые коды категорий и статусов.
 {
     EXPECT_EQ(categoryFromInt(1), Category::Technical);
     EXPECT_EQ(categoryFromInt(2), Category::Account);
@@ -21,7 +21,7 @@ TEST(DomainTypes, ConvertsKnownCodesAndRejectsUnknownEnums)
     EXPECT_EQ(statusFromInt(2), Status::InProgress);
     EXPECT_EQ(statusFromInt(3), Status::Closed);
 
-    for (int code = -2; code <= 5; ++code)
+    for (int code = -2; code <= 5; ++code) // Перебираем допустимые коды и значения за их пределами.
     {
         if (code >= 1 && code <= 3)
         {
@@ -48,13 +48,13 @@ TEST(DomainTypes, ConvertsKnownCodesAndRejectsUnknownEnums)
     }
 }
 
-TEST(DomainText, RejectsEmptyMultilineAndEmbeddedNullFields)
+TEST(DomainText, RejectsEmptyMultilineAndEmbeddedNullFields) // Проверяем пустой текст, переводы строки и нулевой байт.
 {
     const std::vector<std::string> invalidTexts =
     {
         "", " \t\v\f ", "строка\nдругая", "строка\rдругая", std::string("ab\0cd", 5)
     };
-    for (const std::string& text : invalidTexts)
+    for (const std::string& text : invalidTexts) // Передаём одинаковые неверные строки во все текстовые поля.
     {
         EXPECT_THROW(validateText(text, "Поле"), std::invalid_argument);
         EXPECT_THROW(User(1, text), std::invalid_argument);
@@ -65,7 +65,7 @@ TEST(DomainText, RejectsEmptyMultilineAndEmbeddedNullFields)
     EXPECT_NO_THROW(validateText("  Иван Петров \t", "Имя"));
 }
 
-TEST(DomainUser, PolymorphismChoosesSpecializationsAndWritesRecordTypes)
+TEST(DomainUser, PolymorphismChoosesSpecializationsAndWritesRecordTypes) // Сравниваем пользователя и исполнителя через общий тип User.
 {
     const User requester(7, "Анна Петрова");
     const std::unique_ptr<User> agent = std::make_unique<SupportAgent>(
@@ -74,7 +74,7 @@ TEST(DomainUser, PolymorphismChoosesSpecializationsAndWritesRecordTypes)
     EXPECT_FALSE(requester.canHandle(static_cast<Category>(99)));
     EXPECT_TRUE(agent->canHandle(Category::Technical));
     EXPECT_TRUE(agent->canHandle(Category::Account));
-    EXPECT_FALSE(agent->canHandle(Category::Other));
+    EXPECT_FALSE(agent->canHandle(Category::Other)); // У исполнителя нет этой специализации.
     EXPECT_FALSE(agent->canHandle(static_cast<Category>(99)));
 
     std::ostringstream serialized;
@@ -83,7 +83,7 @@ TEST(DomainUser, PolymorphismChoosesSpecializationsAndWritesRecordTypes)
     EXPECT_EQ(serialized.str(), "USER\n7\nАнна Петрова\nAGENT\n8\nИван Сидоров\n2\n2\n1\n");
 }
 
-TEST(DomainUser, RejectsInvalidIdentityAndSpecializationLists)
+TEST(DomainUser, RejectsInvalidIdentityAndSpecializationLists) // Отклоняем неверные номера и списки специализаций.
 {
     EXPECT_THROW(User(0, "Имя"), std::invalid_argument);
     EXPECT_THROW(User(-1, "Имя"), std::invalid_argument);
@@ -98,18 +98,18 @@ TEST(DomainUser, RejectsInvalidIdentityAndSpecializationLists)
         (std::vector<Category>{Category::Other, Category::Technical, Category::Account}));
 }
 
-TEST(DomainTicket, FollowsAssignmentReassignmentAndCompletionLifecycle)
+TEST(DomainTicket, FollowsAssignmentReassignmentAndCompletionLifecycle) // Проходим весь путь заявки от создания до закрытия.
 {
     Ticket ticket(1, 2, "  Не работает вход  ", "Ошибка при вводе пароля", Category::Technical);
     EXPECT_EQ(ticket.getStatus(), Status::New);
     EXPECT_EQ(ticket.getAssigneeId(), 0);
     ticket.classify(Category::Account);
     ticket.assign(5);
-    ticket.assign(6);
+    ticket.assign(6); // Переназначаем ещё не начатую заявку.
     EXPECT_EQ(ticket.getStatus(), Status::Assigned);
     EXPECT_EQ(ticket.getAssigneeId(), 6);
     ticket.classify(Category::Other);
-    ticket.unassign();
+    ticket.unassign(); // Возвращаем заявку в очередь новых.
     EXPECT_EQ(ticket.getStatus(), Status::New);
     EXPECT_EQ(ticket.getAssigneeId(), 0);
     ticket.assign(7);
@@ -125,7 +125,7 @@ TEST(DomainTicket, FollowsAssignmentReassignmentAndCompletionLifecycle)
     EXPECT_EQ(ticket.getDescription(), "Ошибка при вводе пароля");
 }
 
-TEST(DomainTicket, RejectsInvalidConstructionAndRestoredState)
+TEST(DomainTicket, RejectsInvalidConstructionAndRestoredState) // Проверяем поля при создании и восстановлении заявки.
 {
     EXPECT_THROW(Ticket(0, 2, "Тема", "Описание", Category::Technical), std::invalid_argument);
     EXPECT_THROW(Ticket(-1, 2, "Тема", "Описание", Category::Technical), std::invalid_argument);
@@ -140,7 +140,7 @@ TEST(DomainTicket, RejectsInvalidConstructionAndRestoredState)
     {
         const Status status = static_cast<Status>(code);
         EXPECT_THROW(Ticket(1, 2, "Тема", "Описание", Category::Other, status, -1), std::invalid_argument);
-        if (status == Status::New)
+        if (status == Status::New) // Проверяем отдельное правило для новой заявки без исполнителя.
         {
             EXPECT_THROW(Ticket(1, 2, "Тема", "Описание", Category::Other, status, 3), std::invalid_argument);
         }
@@ -154,7 +154,7 @@ TEST(DomainTicket, RejectsInvalidConstructionAndRestoredState)
     }
 }
 
-TEST(DomainTicket, InvalidInputPreservesNewAndAssignedState)
+TEST(DomainTicket, InvalidInputPreservesNewAndAssignedState) // Неверные аргументы не должны менять заявку.
 {
     for (int code = 0; code <= 1; ++code)
     {
@@ -171,7 +171,7 @@ TEST(DomainTicket, InvalidInputPreservesNewAndAssignedState)
     }
 }
 
-TEST(DomainTicket, NewTicketRejectsPrematureLifecycleOperationsWithoutChanges)
+TEST(DomainTicket, NewTicketRejectsPrematureLifecycleOperationsWithoutChanges) // Новую заявку нельзя начать или закрыть без назначения.
 {
     Ticket ticket(1, 2, "Тема", "Описание", Category::Technical);
     EXPECT_THROW(ticket.unassign(), std::logic_error);
@@ -181,7 +181,7 @@ TEST(DomainTicket, NewTicketRejectsPrematureLifecycleOperationsWithoutChanges)
     EXPECT_EQ(ticket.getAssigneeId(), 0);
 }
 
-TEST(DomainTicket, AssignedTicketCannotCloseWithoutStarting)
+TEST(DomainTicket, AssignedTicketCannotCloseWithoutStarting) // Сначала нужно начать выполнение назначенной заявки.
 {
     Ticket ticket(1, 2, "Тема", "Описание", Category::Technical, Status::Assigned, 3);
     EXPECT_THROW(ticket.close(), std::logic_error);
@@ -189,7 +189,7 @@ TEST(DomainTicket, AssignedTicketCannotCloseWithoutStarting)
     EXPECT_EQ(ticket.getAssigneeId(), 3);
 }
 
-TEST(DomainTicket, StartedAndClosedTicketsRejectEditingAndRepeatedStart)
+TEST(DomainTicket, StartedAndClosedTicketsRejectEditingAndRepeatedStart) // После начала работы менять категорию или исполнителя нельзя.
 {
     for (int code = 2; code <= 3; ++code)
     {
@@ -199,7 +199,7 @@ TEST(DomainTicket, StartedAndClosedTicketsRejectEditingAndRepeatedStart)
         EXPECT_THROW(ticket.assign(4), std::logic_error);
         EXPECT_THROW(ticket.unassign(), std::logic_error);
         EXPECT_THROW(ticket.start(), std::logic_error);
-        if (status == Status::Closed)
+        if (status == Status::Closed) // Проверяем, что повторно закрыть заявку нельзя.
         {
             EXPECT_THROW(ticket.close(), std::logic_error);
         }

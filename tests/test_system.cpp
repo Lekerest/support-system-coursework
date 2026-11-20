@@ -1,10 +1,8 @@
 #include <gtest/gtest.h>
-
 #include "SupportSystem.h"
-
 #include <stdexcept>
 
-TEST(SupportSystem, AddsUsersAndTicketsWithIndependentSequentialIds)
+TEST(SupportSystem, AddsUsersAndTicketsWithIndependentSequentialIds) // Проверяем отдельные счётчики пользователей и заявок.
 {
     SupportSystem system;
     EXPECT_TRUE(system.getUsers().empty());
@@ -14,7 +12,7 @@ TEST(SupportSystem, AddsUsersAndTicketsWithIndependentSequentialIds)
     EXPECT_EQ(requester, 1);
     EXPECT_EQ(agent, 2);
     EXPECT_EQ(system.registerTicket(requester, "Ошибка входа", "Не открывается приложение", Category::Technical), 1);
-    EXPECT_EQ(system.registerTicket(agent, "Вопрос", "Как сменить адрес", Category::Other), 2);
+    EXPECT_EQ(system.registerTicket(agent, "Вопрос", "Как сменить адрес", Category::Other), 2); // Исполнитель тоже может подать заявку.
     EXPECT_EQ(system.getUser(requester).getName(), "Анна Петрова");
     EXPECT_TRUE(system.getUser(agent).canHandle(Category::Other));
     EXPECT_EQ(system.getTicket(1).getRequesterId(), requester);
@@ -22,7 +20,7 @@ TEST(SupportSystem, AddsUsersAndTicketsWithIndependentSequentialIds)
     EXPECT_EQ(system.getTicket(1).getAssigneeId(), 0);
 }
 
-TEST(SupportSystem, FailedCreationDoesNotConsumeIdsOrAddRecords)
+TEST(SupportSystem, FailedCreationDoesNotConsumeIdsOrAddRecords) // Ошибки создания не добавляют записи и не занимают номера.
 {
     SupportSystem system;
     EXPECT_THROW(system.addUser(" \t"), std::invalid_argument);
@@ -39,7 +37,7 @@ TEST(SupportSystem, FailedCreationDoesNotConsumeIdsOrAddRecords)
     EXPECT_EQ(system.getUsers().size(), 2U);
 }
 
-TEST(SupportSystem, UnknownIdsAreRejectedByEveryOperation)
+TEST(SupportSystem, UnknownIdsAreRejectedByEveryOperation) // Передаём неизвестные номера в операции системы.
 {
     SupportSystem system;
     const int requester = system.addUser("Анна");
@@ -55,7 +53,7 @@ TEST(SupportSystem, UnknownIdsAreRejectedByEveryOperation)
     EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::New);
 }
 
-TEST(SupportSystem, AssignmentUsesVirtualSpecializationsAndSupportsReassignment)
+TEST(SupportSystem, AssignmentUsesVirtualSpecializationsAndSupportsReassignment) // Назначаем и переназначаем только по подходящей специализации.
 {
     SupportSystem system;
     const int requester = system.addUser("Анна");
@@ -63,11 +61,11 @@ TEST(SupportSystem, AssignmentUsesVirtualSpecializationsAndSupportsReassignment)
     const int account = system.addAgent("Учётные записи", {Category::Account});
     const int both = system.addAgent("Универсал", {Category::Technical, Category::Account});
     const int ticket = system.registerTicket(requester, "Тема", "Описание", Category::Technical);
-    EXPECT_THROW(system.assignTicket(ticket, requester), std::invalid_argument);
-    EXPECT_THROW(system.assignTicket(ticket, account), std::invalid_argument);
+    EXPECT_THROW(system.assignTicket(ticket, requester), std::invalid_argument); // Обычный пользователь не может выполнять заявки.
+    EXPECT_THROW(system.assignTicket(ticket, account), std::invalid_argument); // У этого исполнителя другая специализация.
     EXPECT_EQ(system.getTicket(ticket).getStatus(), Status::New);
     system.assignTicket(ticket, technical);
-    EXPECT_THROW(system.assignTicket(ticket, account), std::invalid_argument);
+    EXPECT_THROW(system.assignTicket(ticket, account), std::invalid_argument); // У этого исполнителя другая специализация.
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), technical);
     system.assignTicket(ticket, both);
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), both);
@@ -77,7 +75,7 @@ TEST(SupportSystem, AssignmentUsesVirtualSpecializationsAndSupportsReassignment)
     EXPECT_EQ(system.getTicket(ticket).getAssigneeId(), 0);
 }
 
-TEST(SupportSystem, ClassificationPreservesAssignedCompatibilityOnRejection)
+TEST(SupportSystem, ClassificationPreservesAssignedCompatibilityOnRejection) // Отклоняем категорию, которую исполнитель не поддерживает.
 {
     SupportSystem system;
     const int requester = system.addUser("Анна");
@@ -94,7 +92,7 @@ TEST(SupportSystem, ClassificationPreservesAssignedCompatibilityOnRejection)
     EXPECT_EQ(system.getTicket(ticket).getCategory(), Category::Other);
 }
 
-TEST(SupportSystem, LifecycleEnforcesStatusAndKeepsRejectedOperationsAtomic)
+TEST(SupportSystem, LifecycleEnforcesStatusAndKeepsRejectedOperationsAtomic) // Проверяем переходы статусов и последствия отказов.
 {
     SupportSystem system;
     const int requester = system.addUser("Анна");

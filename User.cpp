@@ -13,12 +13,12 @@ User::User(int id, const std::string& name) // Создаём пользоват
     validateText(name, "Имя");
 }
 
-int User::getId() const
+int User::getId() const // Возвращаем номер пользователя.
 {
     return id;
 }
 
-const std::string& User::getName() const
+const std::string& User::getName() const // Читаем имя без копирования строки.
 {
     return name;
 }

@@ -26,7 +26,7 @@ SupportAgent::SupportAgent(int id, const std::string& name, const std::vector<Ca
     }
 }
 
-const std::vector<Category>& SupportAgent::getSpecializations() const
+const std::vector<Category>& SupportAgent::getSpecializations() const // Отдаём список категорий по константной ссылке.
 {
     return specializations;
 }

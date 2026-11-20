@@ -46,7 +46,7 @@ std::string statusName(Status status) // Название для консоль�
 
 Category categoryFromInt(int value) // Проверяем числовой код из ввода или файла.
 {
-    const Category category = static_cast<Category>(value);
+    const Category category = static_cast<Category>(value); // Получаем значение enum, допустимость проверяем ниже.
     if (!isValidCategory(category))
     {
         throw std::invalid_argument("Неизвестная категория");
@@ -56,7 +56,7 @@ Category categoryFromInt(int value) // Проверяем числовой ко�
 
 Status statusFromInt(int value) // Не допускаем неизвестный сохранённый статус.
 {
-    const Status status = static_cast<Status>(value);
+    const Status status = static_cast<Status>(value); // Получаем значение enum, допустимость проверяем ниже.
     if (!isValidStatus(status))
     {
         throw std::invalid_argument("Неизвестный статус");

@@ -1,6 +1,8 @@
 #include "Console.h" // Подключаем объявление меню.
+#include <algorithm> // Ищем повтор среди уже введённых категорий.
 #include <exception> // Подключаем общий тип стандартных ошибок.
 #include <sstream> // Проверяем числовой ввод через обычный строковый поток.
+#include <stdexcept> // Сообщаем об ошибках ввода через исключения.
 
 namespace
 {
@@ -13,7 +15,7 @@ bool readConsoleText(std::istream& in, std::ostream& out, const std::string& pro
     }
     if (!value.empty() && value.back() == '\r') // Поддерживаем команды из текстового файла Windows.
     {
-        value.pop_back();
+        value.pop_back(); // Убираем символ CR в конце строки Windows.
     }
     return true;
 }
@@ -47,12 +49,12 @@ void printConsoleUsers(const SupportSystem& system, std::ostream& out) // Пок
     const std::vector<const User*> users = system.getUsers(); // Получаем список один раз для всего вывода.
     if (users.empty())
     {
-        out << "Пользователей пока нет.\n";
+        out << "В системе никто не зарегистрирован.\n";
     }
     for (const User* user : users) // Работаем с общим типом без проверки конкретного класса.
     {
         out << '#' << user->getId() << " | " << user->getName();
-        bool isAgent = false; // Обычный пользователь не поддерживает ни одной категории.
+        bool isAgent = false; // Отмечаем исполнителя, когда найдём и выведем первую специализацию.
         for (int code = 1; code <= 3; ++code)
         {
             const Category category = categoryFromInt(code);
@@ -70,7 +72,7 @@ void printConsoleUsers(const SupportSystem& system, std::ostream& out) // Пок
     }
 }
 
-void printConsoleTickets(const SupportSystem& system, std::ostream& out)
+void printConsoleTickets(const SupportSystem& system, std::ostream& out) // Показываем краткий список заявок.
 {
     const std::vector<Ticket>& tickets = system.getTickets();
     if (tickets.empty())
@@ -107,7 +109,7 @@ void printConsoleMenu(std::ostream& out) // Собираем все доступ
     out << "\n--- Система учёта обращений ---\n"
         << "1. Добавить пользователя\n"
         << "2. Добавить исполнителя\n"
-        << "3. Показать пользователей\n"
+        << "3. Показать всех\n"
         << "4. Зарегистрировать заявку\n"
         << "5. Показать список заявок\n"
         << "6. Посмотреть заявку\n"
@@ -121,26 +123,31 @@ void printConsoleMenu(std::ostream& out) // Собираем все доступ
         << "0. Выход\n";
 }
 
-void addConsoleUser(SupportSystem& system, std::istream& in, std::ostream& out)
+void addConsoleUser(SupportSystem& system, std::istream& in, std::ostream& out) // Читаем имя и добавляем пользователя.
 {
     std::string name;
     if (readConsoleText(in, out, "Имя пользователя: ", name))
     {
-        const int id = system.addUser(name);
+        const int id = system.addUser(name); // Получаем номер нового пользователя.
         out << "Добавлен пользователь #" << id << '\n';
     }
 }
 
-void addConsoleAgent(SupportSystem& system, std::istream& in, std::ostream& out)
+void addConsoleAgent(SupportSystem& system, std::istream& in, std::ostream& out) // Читаем имя исполнителя и его специализации.
 {
     std::string name;
-    int count;
-    if (!readConsoleText(in, out, "Имя исполнителя: ", name)
-        || !readConsoleNumber(in, out, "Количество категорий (1-3): ", count))
+    if (!readConsoleText(in, out, "Имя исполнителя: ", name))
     {
         return;
     }
-    if (count < 1 || count > 3)
+    validateText(name, "Имя исполнителя"); // Проверяем имя до выбора специализаций.
+
+    int count;
+    if (!readConsoleNumber(in, out, "Количество категорий (1-3): ", count))
+    {
+        return;
+    }
+    if (count < 1 || count > 3) // Всего в системе три категории.
     {
         out << "Количество категорий должно быть от 1 до 3.\n";
         return;
@@ -154,45 +161,100 @@ void addConsoleAgent(SupportSystem& system, std::istream& in, std::ostream& out)
         {
             return;
         }
-        categories.push_back(categoryFromInt(code));
+        const Category category = categoryFromInt(code); // Проверяем номер сразу после ввода.
+        if (std::find(categories.begin(), categories.end(), category) != categories.end())
+        {
+            throw std::invalid_argument("Специализации не должны повторяться");
+        }
+        categories.push_back(category);
     }
     const int id = system.addAgent(name, categories);
     out << "Добавлен исполнитель #" << id << '\n';
 }
 
-void registerConsoleTicket(SupportSystem& system, std::istream& in, std::ostream& out)
+void registerConsoleTicket(SupportSystem& system, std::istream& in, std::ostream& out) // Собираем данные заявки из меню.
 {
+    if (system.getUsers().empty()) // Подсказываем, где добавить автора, и продолжаем ввод.
+    {
+        out << "Подсказка: пользователей пока нет. Добавить пользователя можно в пункте 1.\n";
+    }
+
     int requesterId;
-    std::string title;
-    std::string description;
-    if (!readConsoleNumber(in, out, "Номер автора: ", requesterId)
-        || !readConsoleText(in, out, "Тема: ", title)
-        || !readConsoleText(in, out, "Описание (одна строка): ", description))
+    if (!readConsoleNumber(in, out, "Номер автора: ", requesterId))
     {
         return;
     }
+    try
+    {
+        system.getUser(requesterId); // Проверяем автора до ввода темы и описания.
+    }
+    catch (const std::out_of_range&)
+    {
+        out << "Ошибка: Автор с номером " << requesterId << " не найден.\n";
+        return;
+    }
+
+    std::string title;
+    if (!readConsoleText(in, out, "Тема: ", title))
+    {
+        return;
+    }
+    validateText(title, "Тема"); // После неверной темы описание не спрашиваем.
+
+    std::string description;
+    if (!readConsoleText(in, out, "Описание (одна строка): ", description))
+    {
+        return;
+    }
+    validateText(description, "Описание"); // Проверяем описание до выбора категории.
+
     printConsoleCategories(out);
     int categoryCode;
     if (readConsoleNumber(in, out, "Категория: ", categoryCode))
     {
-        const int id = system.registerTicket(requesterId, title, description, categoryFromInt(categoryCode));
+        const int id = system.registerTicket(requesterId, title, description, categoryFromInt(categoryCode)); // Создаём заявку после ввода всех полей.
         out << "Зарегистрирована заявка #" << id << '\n';
     }
 }
 
-void runTicketCommand(int command, SupportSystem& system, std::istream& in, std::ostream& out)
+bool hasMatchingAgent(const SupportSystem& system, Category category) // Ищем исполнителя с нужной специализацией.
+{
+    for (const User* user : system.getUsers())
+    {
+        if (user->canHandle(category))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+void runTicketCommand(int command, SupportSystem& system, std::istream& in, std::ostream& out) // Выполняем команду для выбранной заявки.
 {
     int ticketId;
     if (!readConsoleNumber(in, out, "Номер заявки: ", ticketId)) // Все эти команды работают с одной заявкой.
     {
         return;
     }
+    if (command == 7 || command == 8)
+    {
+        const Ticket& ticket = system.getTicket(ticketId); // Проверяем номер и статус до следующего вопроса.
+        if (!ticket.isBeforeStart())
+        {
+            throw std::logic_error("Менять категорию и исполнителя можно только до начала работы");
+        }
+        if (command == 8 && !hasMatchingAgent(system, ticket.getCategory()))
+        {
+            out << "Подсказка: для категории «" << categoryName(ticket.getCategory())
+                << "» пока нет подходящих исполнителей. Добавить исполнителя можно в пункте 2.\n";
+        }
+    }
     switch (command)
     {
-        case 6:
+        case 6: // Показать заявку.
             printConsoleTicket(system, system.getTicket(ticketId), out);
             break;
-        case 7:
+        case 7: // Сменить категорию.
         {
             printConsoleCategories(out);
             int code;
@@ -203,7 +265,7 @@ void runTicketCommand(int command, SupportSystem& system, std::istream& in, std:
             }
             break;
         }
-        case 8:
+        case 8: // Назначить исполнителя.
         {
             int agentId;
             if (readConsoleNumber(in, out, "Номер исполнителя: ", agentId))
@@ -213,22 +275,22 @@ void runTicketCommand(int command, SupportSystem& system, std::istream& in, std:
             }
             break;
         }
-        case 9:
+        case 9: // Снять назначение.
             system.unassignTicket(ticketId);
             out << "Назначение снято.\n";
             break;
-        case 10:
+        case 10: // Начать выполнение.
             system.startTicket(ticketId);
             out << "Заявка в работе.\n";
             break;
-        case 11:
+        case 11: // Закрыть заявку.
             system.closeTicket(ticketId);
             out << "Заявка закрыта.\n";
             break;
     }
 }
 
-void runFileCommand(bool save, SupportSystem& system, std::istream& in, std::ostream& out)
+void runFileCommand(bool save, SupportSystem& system, std::istream& in, std::ostream& out) // Сохраняем или загружаем данные по введённому пути.
 {
     std::string path;
     const std::string prompt = save ? "Файл для сохранения: " : "Файл для загрузки (заменит текущие данные): ";
@@ -238,24 +300,24 @@ void runFileCommand(bool save, SupportSystem& system, std::istream& in, std::ost
     }
     if (save)
     {
-        system.saveToFile(path);
+        system.saveToFile(path); // Записываем текущее состояние.
         out << "Данные сохранены.\n";
     }
     else
     {
-        system.loadFromFile(path);
+        system.loadFromFile(path); // Восстанавливаем состояние из файла.
         out << "Данные загружены.\n";
     }
 }
 }
 
-void runConsole(SupportSystem& system, std::istream& in, std::ostream& out)
+void runConsole(SupportSystem& system, std::istream& in, std::ostream& out) // Читаем команды до выхода из меню.
 {
     do
     {
         printConsoleMenu(out);
         int command;
-        if (!readConsoleNumber(in, out, "Команда: ", command) || command == 0)
+        if (!readConsoleNumber(in, out, "Команда: ", command) || command == 0) // Выходим по команде 0 или в конце ввода.
         {
             out << "Работа завершена.\n";
             return;
@@ -279,17 +341,17 @@ void runConsole(SupportSystem& system, std::istream& in, std::ostream& out)
                 case 5:
                     printConsoleTickets(system, out);
                     break;
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 10:
-                case 11:
+                case 6: // Показать заявку.
+                case 7: // Сменить категорию.
+                case 8: // Назначить исполнителя.
+                case 9: // Снять назначение.
+                case 10: // Начать выполнение.
+                case 11: // Закрыть заявку.
                     runTicketCommand(command, system, in, out);
                     break;
                 case 12:
                 case 13:
-                    runFileCommand(command == 12, system, in, out);
+                    runFileCommand(command == 12, system, in, out); // Команда 12 сохраняет данные, а 13 загружает.
                     break;
                 default:
                     out << "Неизвестная команда.\n";

@@ -15,7 +15,7 @@ int SupportSystem::addUser(const std::string& name) // Создаём обычн
         throw std::overflow_error("Номера пользователей закончились");
     }
     const int id = nextUserId;
-    users.push_back(std::make_unique<User>(id, name));
+    users.push_back(std::make_unique<User>(id, name)); // Система владеет новым пользователем через unique_ptr.
     ++nextUserId; // Продвигаем номер только после добавления.
     return id;
 }
@@ -27,7 +27,7 @@ int SupportSystem::addAgent(const std::string& name, const std::vector<Category>
         throw std::overflow_error("Номера пользователей закончились");
     }
     const int id = nextUserId;
-    users.push_back(std::make_unique<SupportAgent>(id, name, specializations));
+    users.push_back(std::make_unique<SupportAgent>(id, name, specializations)); // Храним исполнителя в том же списке, что и пользователей.
     ++nextUserId;
     return id;
 }
@@ -41,24 +41,24 @@ int SupportSystem::registerTicket(int requesterId, const std::string& title,
         throw std::overflow_error("Номера заявок закончились");
     }
     const int id = nextTicketId;
-    tickets.push_back(Ticket(id, requesterId, title, description, category));
+    tickets.push_back(Ticket(id, requesterId, title, description, category)); // Добавляем заявку со статусом New.
     ++nextTicketId;
     return id;
 }
 
-const User* SupportSystem::findUser(int id) const
+const User* SupportSystem::findUser(int id) const // Ищем пользователя по номеру.
 {
     for (const std::unique_ptr<User>& user : users)
     {
         if (user->getId() == id)
         {
-            return user.get();
+            return user.get(); // Берём указатель, оставляя владение у системы.
         }
     }
     return nullptr;
 }
 
-const User& SupportSystem::getUser(int id) const
+const User& SupportSystem::getUser(int id) const // Находим пользователя для чтения.
 {
     const User* user = findUser(id);
     if (user == nullptr)
@@ -68,7 +68,7 @@ const User& SupportSystem::getUser(int id) const
     return *user;
 }
 
-std::size_t SupportSystem::findTicketIndex(int id) const
+std::size_t SupportSystem::findTicketIndex(int id) const // Ищем позицию заявки в списке.
 {
     for (std::size_t index = 0; index < tickets.size(); ++index)
     {
@@ -80,7 +80,7 @@ std::size_t SupportSystem::findTicketIndex(int id) const
     return tickets.size(); // Такой индекс за пределами массива означает, что заявки нет.
 }
 
-const Ticket& SupportSystem::getTicket(int id) const
+const Ticket& SupportSystem::getTicket(int id) const // Возвращаем заявку для просмотра.
 {
     const std::size_t index = findTicketIndex(id);
     if (index == tickets.size())
@@ -90,7 +90,7 @@ const Ticket& SupportSystem::getTicket(int id) const
     return tickets[index];
 }
 
-Ticket& SupportSystem::editTicket(int id)
+Ticket& SupportSystem::editTicket(int id) // Получаем заявку для изменения внутри системы.
 {
     const std::size_t index = findTicketIndex(id);
     if (index == tickets.size())
@@ -105,7 +105,7 @@ std::vector<const User*> SupportSystem::getUsers() const // Возвращаем
     std::vector<const User*> result;
     for (const std::unique_ptr<User>& user : users)
     {
-        result.push_back(user.get());
+        result.push_back(user.get()); // Добавляем указатель на существующего пользователя.
     }
     return result;
 }
@@ -126,7 +126,7 @@ void SupportSystem::classifyTicket(int ticketId, Category category) // Согл�
     {
         throw std::logic_error("Категорию можно менять только до начала работы");
     }
-    if (ticket.getStatus() == Status::Assigned && !getUser(ticket.getAssigneeId()).canHandle(category))
+    if (ticket.getStatus() == Status::Assigned && !getUser(ticket.getAssigneeId()).canHandle(category)) // Проверяем новую категорию у уже назначенного исполнителя.
     {
         throw std::invalid_argument("Исполнитель не поддерживает новую категорию");
     }
@@ -145,7 +145,7 @@ void SupportSystem::assignTicket(int ticketId, int agentId) // Назначае�
     {
         throw std::invalid_argument("Пользователь не поддерживает категорию заявки");
     }
-    ticket.assign(agentId);
+    ticket.assign(agentId); // Заявка запоминает номер исполнителя и меняет статус.
 }
 
 void SupportSystem::unassignTicket(int ticketId) // Возвращаем назначенную заявку в очередь.

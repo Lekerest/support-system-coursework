@@ -4,6 +4,7 @@
 !README.md
 !coverage.sh
 
-# Храним готовые отчёты в архиве, отдельные страницы генерируются локально.
-/docs/*
-!/docs/support-system-reports.zip
+# Храним архивы отдельно, исходные страницы отчётов генерируются локально.
+/reports/*
+!/reports/documentation.zip
+!/reports/test-coverage.zip

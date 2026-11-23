@@ -1,7 +1,7 @@
 # Название, язык и папка готовой документации.
 PROJECT_NAME           = "Система учёта обращений"
 OUTPUT_LANGUAGE        = Russian
-OUTPUT_DIRECTORY       = docs
+OUTPUT_DIRECTORY       = reports
 
 # Читаем главную страницу и объявления из заголовков.
 INPUT                  = Overview.dox Console.h Types.h User.h SupportAgent.h Ticket.h SupportSystem.h gui/MainWindow.h
@@ -9,6 +9,7 @@ EXTRACT_PRIVATE        = YES
 
 # Готовим документацию для просмотра в браузере.
 GENERATE_LATEX         = NO
+HTML_OUTPUT            = documentation
 GENERATE_TREEVIEW      = YES
 
 # Graphviz рисует наследование и связи классов в формате SVG.

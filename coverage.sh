@@ -8,7 +8,7 @@ cd "$(dirname "$0")" # Переходим в папку проекта, где �
 build_dir=build/coverage # Отдельная папка для сборки с покрытием.
 test_program="$build_dir/tests/support_tests" # Исполняемый файл тестов.
 gui_tests="$build_dir/gui/support_gui_tests" # Исполняемый файл тестов окна.
-report_dir=docs/coverage # Папка с HTML-отчётом.
+report_dir=reports/test-coverage # Папка с HTML-отчётом.
 
 test_profile="$build_dir/tests.profraw" # Счётчики после прогона тестов.
 gui_profile="$build_dir/gui-tests.profraw" # Счётчики после прогона тестов окна.

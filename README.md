@@ -6,11 +6,10 @@
 
 ## Готовые отчёты
 
-Скачайте и распакуйте [архив с документацией и покрытием](docs/support-system-reports.zip).
-Оба отчёта открываются в браузере без сборки проекта.
+Каждый отчёт можно скачать и распаковать отдельно. Для просмотра достаточно браузера.
 
-- `html/index.html` — документация, классы и диаграммы.
-- `coverage/index.html` — сводка покрытия с переходом к строкам кода.
+- **Документация.** Скачайте [documentation.zip](reports/documentation.zip) и откройте `documentation/index.html`.
+- **Покрытие тестами.** Скачайте [test-coverage.zip](reports/test-coverage.zip) и откройте `test-coverage/index.html`.
 
 В готовом отчёте 100% функций, 94,13% строк и 89,52% ветвей по исходникам
 модели, консоли и GUI, подключённым к тестовым программам.
@@ -78,7 +77,7 @@ GUI-тесты проверяют работу с заявкой, её повт�
 
 ```sh
 ./coverage.sh -DCMAKE_PREFIX_PATH="$(brew --prefix qtbase)"
-open docs/coverage/index.html
+open reports/test-coverage/index.html
 ```
 
 Скрипт для macOS запускает оба набора Google Test. Apple Clang добавляет счётчики
@@ -88,13 +87,19 @@ open docs/coverage/index.html
 Нажмите на имя файла в таблице покрытия, чтобы увидеть счётчики выполнения и подсветку
 непокрытых строк.
 
+Чтобы обновить скачиваемый архив покрытия, выполните команду из каталога проекта.
+
+```sh
+(cd reports && zip -q -r -FS test-coverage.zip test-coverage)
+```
+
 ## Документация и диаграммы
 
 На macOS Doxygen и Graphviz можно установить командой `brew install doxygen graphviz`.
 
 ```sh
 doxygen Doxyfile
-open docs/html/index.html
+open reports/documentation/index.html
 ```
 
 Doxygen читает комментарии в заголовках и формирует HTML со списком классов и методов.
@@ -103,9 +108,8 @@ Doxygen читает комментарии в заголовках и форм�
 рисует их в SVG. В диаграмме статусов есть переход «Закрыта → Назначена» при повторном
 открытии.
 
-Чтобы обновить скачиваемый архив, после генерации обоих отчётов выполните
-из каталога проекта.
+Чтобы обновить скачиваемый архив документации, выполните команду из каталога проекта.
 
 ```sh
-(cd docs && zip -q -r -FS support-system-reports.zip html coverage)
+(cd reports && zip -q -r -FS documentation.zip documentation)
 ```

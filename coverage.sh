@@ -47,4 +47,4 @@ set -- "$test_program" \
 xcrun llvm-cov report "$@" # Печатаем сводную таблицу для быстрого просмотра.
 xcrun llvm-cov show -format=html -output-dir="$report_dir" -show-branches=count \
     -project-title="Покрытие тестами" "$@" # Показываем подсветку строк и счётчики ветвей.
-python3 pack_report.py "$report_dir" # Собираем страницы и ресурсы в один HTML-файл.
+python3 pack_report.py --coverage "$report_dir" # Собираем HTML-файл со сводкой на русском.

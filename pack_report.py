@@ -1,9 +1,9 @@
 """Собираем страницы Doxygen или llvm-cov в один HTML-файл."""
 
+import argparse
 import base64
 import json
 import mimetypes
-import sys
 from pathlib import Path
 
 
@@ -123,7 +123,22 @@ openPage();
 """
 
 
-def pack_report(folder):
+def translate_coverage_summary(html):
+    labels = {
+        "Coverage Report": "Сводка покрытия",
+        "Filename": "Файл",
+        "Function Coverage": "Функции",
+        "Line Coverage": "Строки",
+        "Region Coverage": "Участки кода",
+        "Branch Coverage": "Ветви условий",
+        "Totals": "Итого",
+    }
+    for english, russian in labels.items():
+        html = html.replace(f">{english}<", f">{russian}<")
+    return html
+
+
+def pack_report(folder, coverage=False):
     if not (folder / "index.html").is_file():
         raise SystemExit(f"В каталоге {folder} нет готового отчёта")
 
@@ -133,7 +148,10 @@ def pack_report(folder):
             continue
         name = path.relative_to(folder).as_posix()
         if path.suffix in {".html", ".css", ".svg", ".js"}:
-            files[name] = {"text": path.read_text(encoding="utf-8")}
+            contents = path.read_text(encoding="utf-8")
+            if coverage and name == "index.html":  # Переводим сводку, исходники в отчёте сохраняем как есть.
+                contents = translate_coverage_summary(contents)
+            files[name] = {"text": contents}
         elif path.suffix in {".png", ".gif", ".jpg", ".jpeg", ".webp"}:
             media_type = mimetypes.guess_type(path.name)[0]
             binary = base64.b64encode(path.read_bytes()).decode("ascii")
@@ -147,6 +165,8 @@ def pack_report(folder):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Использование: python3 pack_report.py ПАПКА_ОТЧЁТА")
-    pack_report(Path(sys.argv[1]))
+    arguments = argparse.ArgumentParser(description=__doc__)
+    arguments.add_argument("folder", type=Path, help="Папка с готовыми страницами отчёта")
+    arguments.add_argument("--coverage", action="store_true", help="Перевести сводку покрытия на русский")
+    options = arguments.parse_args()
+    pack_report(options.folder, options.coverage)

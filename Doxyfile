@@ -10,7 +10,9 @@ EXTRACT_PRIVATE        = YES
 # Готовим документацию для просмотра в браузере.
 GENERATE_LATEX         = NO
 HTML_OUTPUT            = documentation
-GENERATE_TREEVIEW      = YES
+GENERATE_TREEVIEW      = NO
+HTML_DYNAMIC_MENUS     = NO
+SEARCHENGINE           = NO
 
 # Graphviz рисует наследование и связи классов в формате SVG.
 HAVE_DOT               = YES

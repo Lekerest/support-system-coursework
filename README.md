@@ -6,10 +6,12 @@
 
 ## Готовые отчёты
 
-Каждый отчёт можно скачать и распаковать отдельно. Для просмотра достаточно браузера.
+Скачайте нужный HTML-файл и откройте его в браузере. Страницы, диаграммы и стили
+встроены в файл, поэтому отчёт можно переслать отдельно и открыть без интернета.
+На GitHub используйте кнопку скачивания файла. Для переходов внутри отчёта нужен JavaScript.
 
-- **Документация.** Скачайте [documentation.zip](reports/documentation.zip) и откройте `documentation/index.html`.
-- **Покрытие тестами.** Скачайте [test-coverage.zip](reports/test-coverage.zip) и откройте `test-coverage/index.html`.
+- **Документация.** [documentation.html](reports/documentation.html)
+- **Покрытие тестами.** [test-coverage.html](reports/test-coverage.html)
 
 В готовом отчёте 100% функций, 94,13% строк и 89,52% ветвей по исходникам
 модели, консоли и GUI, подключённым к тестовым программам.
@@ -75,9 +77,12 @@ ctest --test-dir build/gui --output-on-failure
 GUI-тесты проверяют работу с заявкой, её повторное открытие и обмен сохранениями с моделью.
 На Windows проект в рамках этой проверки не запускался.
 
+Для сборки самостоятельных HTML-файлов нужен Python 3. Команды ниже создают
+промежуточные страницы в `reports/test-coverage/` и собирают из них готовый файл.
+
 ```sh
 ./coverage.sh -DCMAKE_PREFIX_PATH="$(brew --prefix qtbase)"
-open reports/test-coverage/index.html
+open reports/test-coverage.html
 ```
 
 Скрипт для macOS запускает оба набора Google Test. Apple Clang добавляет счётчики
@@ -87,19 +92,14 @@ open reports/test-coverage/index.html
 Нажмите на имя файла в таблице покрытия, чтобы увидеть счётчики выполнения и подсветку
 непокрытых строк.
 
-Чтобы обновить скачиваемый архив покрытия, выполните команду из каталога проекта.
-
-```sh
-(cd reports && zip -q -r -FS test-coverage.zip test-coverage)
-```
-
 ## Документация и диаграммы
 
 На macOS Doxygen и Graphviz можно установить командой `brew install doxygen graphviz`.
 
 ```sh
 doxygen Doxyfile
-open reports/documentation/index.html
+python3 pack_report.py reports/documentation
+open reports/documentation.html
 ```
 
 Doxygen читает комментарии в заголовках и формирует HTML со списком классов и методов.
@@ -108,8 +108,5 @@ Doxygen читает комментарии в заголовках и форм�
 рисует их в SVG. В диаграмме статусов есть переход «Закрыта → Назначена» при повторном
 открытии.
 
-Чтобы обновить скачиваемый архив документации, выполните команду из каталога проекта.
-
-```sh
-(cd reports && zip -q -r -FS documentation.zip documentation)
-```
+Doxygen создаёт промежуточные страницы в `reports/documentation/`.
+Скрипт `pack_report.py` собирает их в готовый HTML-файл.

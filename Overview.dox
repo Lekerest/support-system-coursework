@@ -58,7 +58,7 @@ digraph lifecycle {
 набора Google Test. Если CMake не находит Qt, укажите его каталог через
 <code>-DCMAKE_PREFIX_PATH</code>. Отчёт llvm-cov показывает выполненные функции, строки
 и ветви условий в модели, консоли и оконной версии. После генерации отчёт находится
-в <code>reports/test-coverage/index.html</code>. Готовый отчёт можно скачать отдельно
+в <code>reports/test-coverage.html</code>. Готовый отчёт можно скачать отдельно
 по ссылке в README проекта.
 
 @section gui Оконная версия
@@ -70,5 +70,6 @@ digraph lifecycle {
 @section build Сборка документации
 В каталоге coursework/support_system выполните команду <code>doxygen Doxyfile</code>.
 Для построения диаграмм требуется Graphviz (команда dot).
-Откройте <code>reports/documentation/index.html</code>.
+Выполните <code>python3 pack_report.py reports/documentation</code> и откройте
+<code>reports/documentation.html</code>.
 */

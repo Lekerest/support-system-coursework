@@ -3,8 +3,9 @@
 !Overview.dox
 !README.md
 !coverage.sh
+!pack_report.py
 
-# Храним архивы отдельно, исходные страницы отчётов генерируются локально.
+# Храним два готовых файла. Рабочие папки отчётов генерируются локально.
 /reports/*
-!/reports/documentation.zip
-!/reports/test-coverage.zip
+!/reports/documentation.html
+!/reports/test-coverage.html

@@ -1,11 +1,12 @@
-# Отслеживаем настройки, документацию и скрипт покрытия.
+# Отслеживаем настройки и скрипты генерации отчётов.
 !Doxyfile
 !Overview.dox
 !README.md
 !coverage.sh
-!pack_report.py
+!documentation.sh
 
-# Храним два готовых файла. Рабочие папки отчётов генерируются локально.
-/reports/*
-!/reports/documentation.html
-!/reports/test-coverage.html
+# Храним многостраничные отчёты вместе со стилями, диаграммами и скриптами.
+!/reports/documentation/**
+!/reports/test-coverage/**
+/reports/**/.DS_Store
+/reports/documentation/**/*.md5

@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Система учёта обращений: Исходный файл gui/MainWindow.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Система учёта обращений
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li><a href="annotated.html"><span>Классы</span></a></li>
+      <li class="current"><a href="files.html"><span>Файлы</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>Файлы</span></a></li>
+      <li><a href="globals.html"><span>Список&#160;членов&#160;всех&#160;файлов</span></a></li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>gui</b></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">MainWindow.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_main_window_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="_support_system_8h.html">SupportSystem.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;QMainWindow&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;QString&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">class </span>QFileDialog;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">class </span>QPlainTextEdit;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">class </span>QPushButton;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">class </span>QTableWidget;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">class </span>QWidget;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="class_main_window.html">   18</a></span><span class="keyword">class </span><a class="code hl_function" href="class_main_window.html#a34c4b4207b46d11a4100c9b19f0e81bb">MainWindow</a> : <span class="keyword">public</span> QMainWindow</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="class_main_window.html#a34c4b4207b46d11a4100c9b19f0e81bb">   21</a></span>    <a class="code hl_function" href="class_main_window.html#a34c4b4207b46d11a4100c9b19f0e81bb">MainWindow</a>(); </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="class_main_window.html#a0df6472656236aa0a605f1f5b90278f9">   24</a></span>    <a class="code hl_class" href="class_support_system.html">SupportSystem</a> <a class="code hl_variable" href="class_main_window.html#a0df6472656236aa0a605f1f5b90278f9">system</a>; </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_main_window.html#ab03246f188cf06cc0207d2fd4592f5e8">   25</a></span>    QString <a class="code hl_variable" href="class_main_window.html#ab03246f188cf06cc0207d2fd4592f5e8">fileDirectory</a>; </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="class_main_window.html#aa45e78b48a8b52e526e191857956ccb2">   26</a></span>    QTableWidget* <a class="code hl_variable" href="class_main_window.html#aa45e78b48a8b52e526e191857956ccb2">tickets</a>; </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="class_main_window.html#ad8bc165273ed7c6beff6e41e3a782c5a">   27</a></span>    QTableWidget* <a class="code hl_variable" href="class_main_window.html#ad8bc165273ed7c6beff6e41e3a782c5a">users</a>; </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="class_main_window.html#a597b8774f473f843871fbbc1a75f4e34">   28</a></span>    QPlainTextEdit* <a class="code hl_variable" href="class_main_window.html#a597b8774f473f843871fbbc1a75f4e34">details</a>; </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="class_main_window.html#a4dfe11c908c52640b34628db01bc1e94">   29</a></span>    QPushButton* <a class="code hl_variable" href="class_main_window.html#a4dfe11c908c52640b34628db01bc1e94">classifyButton</a>; </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="class_main_window.html#a28ba679839d957ae51b574643b8bb771">   30</a></span>    QPushButton* <a class="code hl_variable" href="class_main_window.html#a28ba679839d957ae51b574643b8bb771">assignButton</a>; </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="class_main_window.html#a5ca316c283d63250cad218f964523912">   31</a></span>    QPushButton* <a class="code hl_variable" href="class_main_window.html#a5ca316c283d63250cad218f964523912">unassignButton</a>; </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="class_main_window.html#a209284547cc0a28bb29f55e5fd4e570a">   32</a></span>    QPushButton* <a class="code hl_variable" href="class_main_window.html#a209284547cc0a28bb29f55e5fd4e570a">startButton</a>; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="class_main_window.html#a8f161db32cca292aa5ff99aab11ddfa3">   33</a></span>    QPushButton* <a class="code hl_variable" href="class_main_window.html#a8f161db32cca292aa5ff99aab11ddfa3">closeOrReopenButton</a>; </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="class_main_window.html#aeb8de346a8e39dc37e3754fa24e4f1e2">   35</a></span>    QWidget* <a class="code hl_function" href="class_main_window.html#aeb8de346a8e39dc37e3754fa24e4f1e2">createTicketsPage</a>(); </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="class_main_window.html#ae8f62f1fb8dc011e167afd8537016320">   36</a></span>    QWidget* <a class="code hl_function" href="class_main_window.html#ae8f62f1fb8dc011e167afd8537016320">createUsersPage</a>(); </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_main_window.html#a22694793affe7e14d1b47c1684649759">   37</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a22694793affe7e14d1b47c1684649759">refreshTickets</a>(<span class="keywordtype">int</span> ticketId = 0); </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="class_main_window.html#aa7eaa8ae920ea7a70520e6a735c7f6d3">   38</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#aa7eaa8ae920ea7a70520e6a735c7f6d3">refreshUsers</a>(); </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="class_main_window.html#aa6e5da1b7daa0fcc95fdba0d254c6a39">   39</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#aa6e5da1b7daa0fcc95fdba0d254c6a39">updateTicketDetails</a>(); </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="class_main_window.html#a1a5b0fac890c3238f82752e052b7d681">   40</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_main_window.html#a1a5b0fac890c3238f82752e052b7d681">selectedTicketId</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="class_main_window.html#a73ec9c7846b6163cb84896ac37409569">   41</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a73ec9c7846b6163cb84896ac37409569">addUser</a>(<span class="keywordtype">bool</span> agent); </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="class_main_window.html#a0878699a56bc0fd06e1ffc11bbf058e6">   42</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a0878699a56bc0fd06e1ffc11bbf058e6">registerTicket</a>(); </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="class_main_window.html#a1e4eaa30c0de8f5f33138b05ad28a24f">   43</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a1e4eaa30c0de8f5f33138b05ad28a24f">classifyTicket</a>(); </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_main_window.html#a02bc5425b1672987b273aa6979c6fc8a">   44</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a02bc5425b1672987b273aa6979c6fc8a">assignTicket</a>(); </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="class_main_window.html#a8f510eb488c653cb327f0cfd75759d93">   45</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a8f510eb488c653cb327f0cfd75759d93">runTicketAction</a>(<span class="keyword">const</span> std::function&lt;<span class="keywordtype">void</span>(<span class="keywordtype">int</span>)&gt;&amp; action); </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="class_main_window.html#aa44cca97bc872d3b386d2df8e112bc6b">   46</a></span>    QFileDialog* <a class="code hl_function" href="class_main_window.html#aa44cca97bc872d3b386d2df8e112bc6b">createFileDialog</a>(<span class="keyword">const</span> QString&amp; title); </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="class_main_window.html#a464aaa4d378e7b2d814756a73d6e1ed6">   47</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a464aaa4d378e7b2d814756a73d6e1ed6">saveFile</a>(); </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="class_main_window.html#a288b768c3c21a9171bdc56fe845ece8b">   48</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a288b768c3c21a9171bdc56fe845ece8b">openFile</a>(); </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="class_main_window.html#a2a685fcef5a0d64090fa65c86e61830a">   49</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a2a685fcef5a0d64090fa65c86e61830a">saveToPath</a>(<span class="keyword">const</span> QString&amp; path); </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="class_main_window.html#a718fff85329a2f0d42937da9e2f7820f">   50</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_main_window.html#a718fff85329a2f0d42937da9e2f7820f">loadFromPath</a>(<span class="keyword">const</span> QString&amp; path); </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>};</div>
+</div>
+<div class="ttc" id="a_support_system_8h_html"><div class="ttname"><a href="_support_system_8h.html">SupportSystem.h</a></div><div class="ttdoc">Учёт пользователей и заявок.</div></div>
+<div class="ttc" id="aclass_main_window_html_a02bc5425b1672987b273aa6979c6fc8a"><div class="ttname"><a href="class_main_window.html#a02bc5425b1672987b273aa6979c6fc8a">MainWindow::assignTicket</a></div><div class="ttdeci">void assignTicket()</div><div class="ttdoc">Предлагаем выбрать исполнителя.</div></div>
+<div class="ttc" id="aclass_main_window_html_a0878699a56bc0fd06e1ffc11bbf058e6"><div class="ttname"><a href="class_main_window.html#a0878699a56bc0fd06e1ffc11bbf058e6">MainWindow::registerTicket</a></div><div class="ttdeci">void registerTicket()</div><div class="ttdoc">Открываем форму новой заявки.</div></div>
+<div class="ttc" id="aclass_main_window_html_a0df6472656236aa0a605f1f5b90278f9"><div class="ttname"><a href="class_main_window.html#a0df6472656236aa0a605f1f5b90278f9">MainWindow::system</a></div><div class="ttdeci">SupportSystem system</div><div class="ttdoc">Храним одну модель для обеих вкладок.</div><div class="ttdef"><b>Определения</b> MainWindow.h:24</div></div>
+<div class="ttc" id="aclass_main_window_html_a1a5b0fac890c3238f82752e052b7d681"><div class="ttname"><a href="class_main_window.html#a1a5b0fac890c3238f82752e052b7d681">MainWindow::selectedTicketId</a></div><div class="ttdeci">int selectedTicketId() const</div><div class="ttdoc">Возвращаем номер заявки или 0, если строка не выбрана.</div></div>
+<div class="ttc" id="aclass_main_window_html_a1e4eaa30c0de8f5f33138b05ad28a24f"><div class="ttname"><a href="class_main_window.html#a1e4eaa30c0de8f5f33138b05ad28a24f">MainWindow::classifyTicket</a></div><div class="ttdeci">void classifyTicket()</div><div class="ttdoc">Предлагаем выбрать категорию.</div></div>
+<div class="ttc" id="aclass_main_window_html_a209284547cc0a28bb29f55e5fd4e570a"><div class="ttname"><a href="class_main_window.html#a209284547cc0a28bb29f55e5fd4e570a">MainWindow::startButton</a></div><div class="ttdeci">QPushButton * startButton</div><div class="ttdoc">Переводим назначенную заявку в работу.</div><div class="ttdef"><b>Определения</b> MainWindow.h:32</div></div>
+<div class="ttc" id="aclass_main_window_html_a22694793affe7e14d1b47c1684649759"><div class="ttname"><a href="class_main_window.html#a22694793affe7e14d1b47c1684649759">MainWindow::refreshTickets</a></div><div class="ttdeci">void refreshTickets(int ticketId=0)</div><div class="ttdoc">После операции заново показываем заявки.</div></div>
+<div class="ttc" id="aclass_main_window_html_a288b768c3c21a9171bdc56fe845ece8b"><div class="ttname"><a href="class_main_window.html#a288b768c3c21a9171bdc56fe845ece8b">MainWindow::openFile</a></div><div class="ttdeci">void openFile()</div><div class="ttdoc">Просим выбрать сохранённый файл.</div></div>
+<div class="ttc" id="aclass_main_window_html_a28ba679839d957ae51b574643b8bb771"><div class="ttname"><a href="class_main_window.html#a28ba679839d957ae51b574643b8bb771">MainWindow::assignButton</a></div><div class="ttdeci">QPushButton * assignButton</div><div class="ttdoc">Открываем выбор исполнителя для заявки.</div><div class="ttdef"><b>Определения</b> MainWindow.h:30</div></div>
+<div class="ttc" id="aclass_main_window_html_a2a685fcef5a0d64090fa65c86e61830a"><div class="ttname"><a href="class_main_window.html#a2a685fcef5a0d64090fa65c86e61830a">MainWindow::saveToPath</a></div><div class="ttdeci">void saveToPath(const QString &amp;path)</div><div class="ttdoc">Передаём выбранный путь в модель для записи.</div></div>
+<div class="ttc" id="aclass_main_window_html_a34c4b4207b46d11a4100c9b19f0e81bb"><div class="ttname"><a href="class_main_window.html#a34c4b4207b46d11a4100c9b19f0e81bb">MainWindow::MainWindow</a></div><div class="ttdeci">MainWindow()</div><div class="ttdoc">Создаём вкладки, таблицы и кнопки.</div></div>
+<div class="ttc" id="aclass_main_window_html_a464aaa4d378e7b2d814756a73d6e1ed6"><div class="ttname"><a href="class_main_window.html#a464aaa4d378e7b2d814756a73d6e1ed6">MainWindow::saveFile</a></div><div class="ttdeci">void saveFile()</div><div class="ttdoc">Просим выбрать путь для сохранения.</div></div>
+<div class="ttc" id="aclass_main_window_html_a4dfe11c908c52640b34628db01bc1e94"><div class="ttname"><a href="class_main_window.html#a4dfe11c908c52640b34628db01bc1e94">MainWindow::classifyButton</a></div><div class="ttdeci">QPushButton * classifyButton</div><div class="ttdoc">Меняем категорию выбранной заявки.</div><div class="ttdef"><b>Определения</b> MainWindow.h:29</div></div>
+<div class="ttc" id="aclass_main_window_html_a597b8774f473f843871fbbc1a75f4e34"><div class="ttname"><a href="class_main_window.html#a597b8774f473f843871fbbc1a75f4e34">MainWindow::details</a></div><div class="ttdeci">QPlainTextEdit * details</div><div class="ttdoc">Карточка выбранной заявки.</div><div class="ttdef"><b>Определения</b> MainWindow.h:28</div></div>
+<div class="ttc" id="aclass_main_window_html_a5ca316c283d63250cad218f964523912"><div class="ttname"><a href="class_main_window.html#a5ca316c283d63250cad218f964523912">MainWindow::unassignButton</a></div><div class="ttdeci">QPushButton * unassignButton</div><div class="ttdoc">Снимаем назначение до начала работы.</div><div class="ttdef"><b>Определения</b> MainWindow.h:31</div></div>
+<div class="ttc" id="aclass_main_window_html_a718fff85329a2f0d42937da9e2f7820f"><div class="ttname"><a href="class_main_window.html#a718fff85329a2f0d42937da9e2f7820f">MainWindow::loadFromPath</a></div><div class="ttdeci">void loadFromPath(const QString &amp;path)</div><div class="ttdoc">Загружаем данные по выбранному пути.</div></div>
+<div class="ttc" id="aclass_main_window_html_a73ec9c7846b6163cb84896ac37409569"><div class="ttname"><a href="class_main_window.html#a73ec9c7846b6163cb84896ac37409569">MainWindow::addUser</a></div><div class="ttdeci">void addUser(bool agent)</div><div class="ttdoc">Открываем форму с учётом выбранной роли.</div></div>
+<div class="ttc" id="aclass_main_window_html_a8f161db32cca292aa5ff99aab11ddfa3"><div class="ttname"><a href="class_main_window.html#a8f161db32cca292aa5ff99aab11ddfa3">MainWindow::closeOrReopenButton</a></div><div class="ttdeci">QPushButton * closeOrReopenButton</div><div class="ttdoc">Повторно используем одну кнопку для двух действий.</div><div class="ttdef"><b>Определения</b> MainWindow.h:33</div></div>
+<div class="ttc" id="aclass_main_window_html_a8f510eb488c653cb327f0cfd75759d93"><div class="ttname"><a href="class_main_window.html#a8f510eb488c653cb327f0cfd75759d93">MainWindow::runTicketAction</a></div><div class="ttdeci">void runTicketAction(const std::function&lt; void(int)&gt; &amp;action)</div><div class="ttdoc">Применяем действие к выделенной заявке.</div></div>
+<div class="ttc" id="aclass_main_window_html_aa44cca97bc872d3b386d2df8e112bc6b"><div class="ttname"><a href="class_main_window.html#aa44cca97bc872d3b386d2df8e112bc6b">MainWindow::createFileDialog</a></div><div class="ttdeci">QFileDialog * createFileDialog(const QString &amp;title)</div><div class="ttdoc">Настраиваем общие свойства файлового диалога.</div></div>
+<div class="ttc" id="aclass_main_window_html_aa45e78b48a8b52e526e191857956ccb2"><div class="ttname"><a href="class_main_window.html#aa45e78b48a8b52e526e191857956ccb2">MainWindow::tickets</a></div><div class="ttdeci">QTableWidget * tickets</div><div class="ttdoc">Виджеты принадлежат страницам Qt, здесь сохраняем указатели для обновления.</div><div class="ttdef"><b>Определения</b> MainWindow.h:26</div></div>
+<div class="ttc" id="aclass_main_window_html_aa6e5da1b7daa0fcc95fdba0d254c6a39"><div class="ttname"><a href="class_main_window.html#aa6e5da1b7daa0fcc95fdba0d254c6a39">MainWindow::updateTicketDetails</a></div><div class="ttdeci">void updateTicketDetails()</div><div class="ttdoc">Показываем карточку и доступные действия.</div></div>
+<div class="ttc" id="aclass_main_window_html_aa7eaa8ae920ea7a70520e6a735c7f6d3"><div class="ttname"><a href="class_main_window.html#aa7eaa8ae920ea7a70520e6a735c7f6d3">MainWindow::refreshUsers</a></div><div class="ttdeci">void refreshUsers()</div><div class="ttdoc">Обновляем таблицу после добавления или загрузки.</div></div>
+<div class="ttc" id="aclass_main_window_html_ab03246f188cf06cc0207d2fd4592f5e8"><div class="ttname"><a href="class_main_window.html#ab03246f188cf06cc0207d2fd4592f5e8">MainWindow::fileDirectory</a></div><div class="ttdeci">QString fileDirectory</div><div class="ttdoc">Запоминаем папку последнего открытого или сохранённого файла.</div><div class="ttdef"><b>Определения</b> MainWindow.h:25</div></div>
+<div class="ttc" id="aclass_main_window_html_ad8bc165273ed7c6beff6e41e3a782c5a"><div class="ttname"><a href="class_main_window.html#ad8bc165273ed7c6beff6e41e3a782c5a">MainWindow::users</a></div><div class="ttdeci">QTableWidget * users</div><div class="ttdoc">Таблица пользователей и исполнителей.</div><div class="ttdef"><b>Определения</b> MainWindow.h:27</div></div>
+<div class="ttc" id="aclass_main_window_html_ae8f62f1fb8dc011e167afd8537016320"><div class="ttname"><a href="class_main_window.html#ae8f62f1fb8dc011e167afd8537016320">MainWindow::createUsersPage</a></div><div class="ttdeci">QWidget * createUsersPage()</div><div class="ttdoc">Создаём вкладку с пользователями и исполнителями.</div></div>
+<div class="ttc" id="aclass_main_window_html_aeb8de346a8e39dc37e3754fa24e4f1e2"><div class="ttname"><a href="class_main_window.html#aeb8de346a8e39dc37e3754fa24e4f1e2">MainWindow::createTicketsPage</a></div><div class="ttdeci">QWidget * createTicketsPage()</div><div class="ttdoc">Создаём вкладку с заявками.</div></div>
+<div class="ttc" id="aclass_support_system_html"><div class="ttname"><a href="class_support_system.html">SupportSystem</a></div><div class="ttdoc">Управляем связанными пользователями, исполнителями и заявками.</div><div class="ttdef"><b>Определения</b> SupportSystem.h:16</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

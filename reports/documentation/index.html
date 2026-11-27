@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Система учёта обращений: Система учёта обращений</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Система учёта обращений
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li class="current"><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li><a href="annotated.html"><span>Классы</span></a></li>
+      <li><a href="files.html"><span>Файлы</span></a></li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">Система учёта обращений </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Пользователь регистрирует обращение. Система проверяет категорию и специализацию исполнителя, а заявка контролирует порядок назначения, начала и завершения работы.</p>
+<h1 class="doxsection"><a class="anchor" id="model"></a>
+Устройство классов</h1>
+<ul>
+<li>Абстракция. Консоль и <a class="el" href="class_main_window.html" title="Показываем заявки и пользователей и передаём действия кнопок в SupportSystem.">MainWindow</a> обращаются к операциям <a class="el" href="class_support_system.html#a1be0262e856631c14995c61eae8872d2" title="Регистрируем обращение существующего пользователя.">SupportSystem::registerTicket()</a> и <a class="el" href="class_support_system.html#a5180dadcbfb44d62c739d239610da3de" title="Назначает исполнителя новой или уже назначенной заявке.">SupportSystem::assignTicket()</a>. Поиск по номеру и хранение данных скрыты внутри системы.</li>
+<li>Инкапсуляция. Поля <a class="el" href="class_ticket.html" title="Обращение с контролем допустимых переходов статуса.">Ticket</a> закрыты. Например, <a class="el" href="class_ticket.html#aaf1fe66826ab515c073295e779d85a80" title="Закрывает выполняемую заявку.">Ticket::close()</a> разрешает закрыть только заявку в работе. Правило действует при любом вызове метода.</li>
+<li>Наследование. <a class="el" href="class_support_agent.html" title="Исполнитель с набором специализаций.">SupportAgent</a> является <a class="el" href="class_user.html" title="Пользователь, который может подать обращение.">User</a>: у него есть номер и имя, он сам может подать обращение. В дополнение к этим возможностям он выполняет заявки своих категорий. Обычный пользователь тоже создаётся самостоятельно, поэтому <a class="el" href="class_user.html" title="Пользователь, который может подать обращение.">User</a> — конкретный класс.</li>
+<li>Полиморфизм. При назначении система вызывает <a class="el" href="class_user.html#a44ea90111e28988fb00b7380744ce6d1" title="Обычный пользователь не выполняет заявки.">User::canHandle()</a> через ссылку на <a class="el" href="class_user.html" title="Пользователь, который может подать обращение.">User</a>. Для обычного пользователя ответ отрицательный, для исполнителя вызывается <a class="el" href="class_support_agent.html#a989fc4cdf5e69ffd3f2527e4c8a9019b" title="Проверяет наличие нужной специализации.">SupportAgent::canHandle()</a>. При записи в файл виртуальный метод writeTo() тоже выбирается по фактическому типу объекта. <code>std::unique_ptr&lt;<a class="el" href="class_user.html" title="Пользователь, который может подать обращение.">User</a>&gt;</code> владеет объектом через указатель на <a class="el" href="class_user.html" title="Пользователь, который может подать обращение.">User</a>. Виртуальный деструктор позволяет корректно удалить исполнителя через этот указатель.</li>
+</ul>
+<p>На странице <a class="el" href="class_support_agent.html" title="Исполнитель с набором специализаций.">SupportAgent</a> Doxygen строит диаграмму наследования из объявлений C++. Ниже показано, как интерфейсы обращаются к системе и какие коллекции она хранит. Заявка хранит номер автора и номер исполнителя, если он назначен.</p>
+<div class="dotgraph">
+<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_17130351f3ff511f015d8959c10e4a7f.svg" width="651" height="531"><p><b>Браузер не поддерживает SVG. Откройте отчёт в Firefox, Chrome, Safari или Opera.</b></p></iframe></div>
+<h1 class="doxsection"><a class="anchor" id="lifecycle"></a>
+Статусы заявки</h1>
+<div class="dotgraph">
+<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_fbf4268be659f3e329fafe6b794bed31.svg" width="780" height="120"><p><b>Браузер не поддерживает SVG. Откройте отчёт в Firefox, Chrome, Safari или Opera.</b></p></iframe></div>
+<p> Категорию можно менять до начала работы. Если исполнитель уже назначен, новая категория должна входить в его специализации. При повторном открытии закрытая заявка становится назначенной, а исполнитель сохраняется.</p>
+<h1 class="doxsection"><a class="anchor" id="testing"></a>
+Проверка программы</h1>
+<p>На macOS скрипт <code>./coverage.sh</code> собирает проект с Apple Clang и запускает оба набора Google Test. Если CMake не находит Qt, укажите его каталог через <code>-DCMAKE_PREFIX_PATH</code>. Отчёт llvm-cov показывает выполненные функции, строки и ветви условий в модели, консоли и оконной версии. После генерации отчёт находится в <code>reports/test-coverage/index.html</code>. Для просмотра готового отчёта откройте эту страницу из полной папки отчёта.</p>
+<h1 class="doxsection"><a class="anchor" id="gui"></a>
+Оконная версия</h1>
+<p>Для сборки оконной версии установите Qt 6 с модулем Widgets и включите <code>-DBUILD_GUI=ON</code> при настройке CMake. Цель <code>support_system_gui</code> открывает вкладки «Заявки» и «Пользователи». Окно вызывает методы <a class="el" href="class_support_system.html" title="Управляем связанными пользователями, исполнителями и заявками.">SupportSystem</a> и работает с теми же файлами V1, что и консоль.</p>
+<h1 class="doxsection"><a class="anchor" id="build"></a>
+Сборка документации</h1>
+<p>В каталоге coursework/support_system выполните команду <code>./documentation.sh</code>. Для построения диаграмм требуется Graphviz (команда dot). Откройте <code>reports/documentation/index.html</code>. </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

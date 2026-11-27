@@ -1,0 +1,5 @@
+<map id="Иерархия классов. Графический вид." name="Иерархия классов. Графический вид.">
+<area shape="rect" id="Node000000" href="$class_user.html" title="Пользователь, который может подать обращение." alt="" coords="5,5,55,31"/>
+<area shape="rect" id="Node000001" href="$class_support_agent.html" title="Исполнитель с набором специализаций." alt="" coords="103,5,203,31"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="70,16,105,18,100,19,70,21"/>
+</map>

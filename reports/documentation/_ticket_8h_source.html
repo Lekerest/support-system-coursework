@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Система учёта обращений: Исходный файл Ticket.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Система учёта обращений
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li><a href="annotated.html"><span>Классы</span></a></li>
+      <li class="current"><a href="files.html"><span>Файлы</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>Файлы</span></a></li>
+      <li><a href="globals.html"><span>Список&#160;членов&#160;всех&#160;файлов</span></a></li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">Ticket.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_ticket_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="_types_8h.html">Types.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
+<div class="foldopen" id="foldopen00011" data-start="{" data-end="};">
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="class_ticket.html">   11</a></span><span class="keyword">class </span><a class="code hl_function" href="class_ticket.html#a7c26d7939fa0b52f268a73e61757d875">Ticket</a></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>{</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="class_ticket.html#a6cb28d819e01c727ff9966b183f99a4f">   14</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_ticket.html#a6cb28d819e01c727ff9966b183f99a4f">id</a>; </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="class_ticket.html#a6bde20b1bf632bd2cbdcd6d61e1c4caa">   15</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_ticket.html#a6bde20b1bf632bd2cbdcd6d61e1c4caa">requesterId</a>; </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="class_ticket.html#a40851dec60818690cebe79b5e1b9758c">   16</a></span>    std::string <a class="code hl_variable" href="class_ticket.html#a40851dec60818690cebe79b5e1b9758c">title</a>; </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="class_ticket.html#a0c8ef2681f78c1d34711d8793f51d0f0">   17</a></span>    std::string <a class="code hl_variable" href="class_ticket.html#a0c8ef2681f78c1d34711d8793f51d0f0">description</a>; </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="class_ticket.html#aa1cca34130c060a904e12ab03519e58e">   18</a></span>    <a class="code hl_enumeration" href="_types_8h.html#a9ca8f05608edcbf85ab6c2c85a439ccb">Category</a> <a class="code hl_variable" href="class_ticket.html#aa1cca34130c060a904e12ab03519e58e">category</a>; </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="class_ticket.html#a99054559e45e7dcb56073bbb90ed0302">   19</a></span>    <a class="code hl_enumeration" href="_types_8h.html#a67a0db04d321a74b7e7fcfd3f1a3f70b">Status</a> <a class="code hl_variable" href="class_ticket.html#a99054559e45e7dcb56073bbb90ed0302">status</a>; </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="class_ticket.html#aeadd1e3cf682323c28be40fa3d2ee0d0">   20</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_ticket.html#aeadd1e3cf682323c28be40fa3d2ee0d0">assigneeId</a>; </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="class_ticket.html#a7c26d7939fa0b52f268a73e61757d875">   23</a></span>    <a class="code hl_function" href="class_ticket.html#a7c26d7939fa0b52f268a73e61757d875">Ticket</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keywordtype">int</span> <a class="code hl_variable" href="class_ticket.html#a6bde20b1bf632bd2cbdcd6d61e1c4caa">requesterId</a>, <span class="keyword">const</span> std::string&amp; <a class="code hl_variable" href="class_ticket.html#a40851dec60818690cebe79b5e1b9758c">title</a>, <span class="keyword">const</span> std::string&amp; <a class="code hl_variable" href="class_ticket.html#a0c8ef2681f78c1d34711d8793f51d0f0">description</a>,</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <a class="code hl_enumeration" href="_types_8h.html#a9ca8f05608edcbf85ab6c2c85a439ccb">Category</a> <a class="code hl_variable" href="class_ticket.html#aa1cca34130c060a904e12ab03519e58e">category</a>, <a class="code hl_enumeration" href="_types_8h.html#a67a0db04d321a74b7e7fcfd3f1a3f70b">Status</a> <a class="code hl_variable" href="class_ticket.html#a99054559e45e7dcb56073bbb90ed0302">status</a> = <a class="code hl_enumvalue" href="_types_8h.html#a67a0db04d321a74b7e7fcfd3f1a3f70ba03c2e7e41ffc181a4e84080b4710e81e">Status::New</a>, <span class="keywordtype">int</span> <a class="code hl_variable" href="class_ticket.html#aeadd1e3cf682323c28be40fa3d2ee0d0">assigneeId</a> = 0); </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_ticket.html#af280b3fa8870fd0311e8d86cf19dcf5a">   25</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_ticket.html#af280b3fa8870fd0311e8d86cf19dcf5a">getId</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="class_ticket.html#a82934c2e49f4fe0efb9087c54189a256">   26</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_ticket.html#a82934c2e49f4fe0efb9087c54189a256">getRequesterId</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="class_ticket.html#a4f47cfab9bfb7e87c351f0e005803ac8">   27</a></span>    <span class="keyword">const</span> std::string&amp; <a class="code hl_function" href="class_ticket.html#a4f47cfab9bfb7e87c351f0e005803ac8">getTitle</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="class_ticket.html#ae3b1f292508ed2692cfa06faae80759b">   28</a></span>    <span class="keyword">const</span> std::string&amp; <a class="code hl_function" href="class_ticket.html#ae3b1f292508ed2692cfa06faae80759b">getDescription</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="class_ticket.html#a6e1e411b4eb630e6e188230d7170b617">   29</a></span>    <a class="code hl_enumeration" href="_types_8h.html#a9ca8f05608edcbf85ab6c2c85a439ccb">Category</a> <a class="code hl_function" href="class_ticket.html#a6e1e411b4eb630e6e188230d7170b617">getCategory</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="class_ticket.html#aa4e86d6321423a412bc993c3f77d4415">   30</a></span>    <a class="code hl_enumeration" href="_types_8h.html#a67a0db04d321a74b7e7fcfd3f1a3f70b">Status</a> <a class="code hl_function" href="class_ticket.html#aa4e86d6321423a412bc993c3f77d4415">getStatus</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="class_ticket.html#a8029219aeeb9a9b09261da37dd7edfcf">   31</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_ticket.html#a8029219aeeb9a9b09261da37dd7edfcf">getAssigneeId</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="class_ticket.html#a4b82f672279c5de8b8189da91328ca17">   32</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_ticket.html#a4b82f672279c5de8b8189da91328ca17">isBeforeStart</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="class_ticket.html#a169a29e5d69dc62220cb44fd3f1e93cb">   33</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_ticket.html#a169a29e5d69dc62220cb44fd3f1e93cb">classify</a>(<a class="code hl_enumeration" href="_types_8h.html#a9ca8f05608edcbf85ab6c2c85a439ccb">Category</a> <a class="code hl_variable" href="class_ticket.html#aa1cca34130c060a904e12ab03519e58e">category</a>); </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="class_ticket.html#a57df20064bf4d2abca8e7468c6dd8f1d">   34</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_ticket.html#a57df20064bf4d2abca8e7468c6dd8f1d">assign</a>(<span class="keywordtype">int</span> agentId); </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="class_ticket.html#a940bda1501fee4ca74273ec4474e4419">   35</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_ticket.html#a940bda1501fee4ca74273ec4474e4419">unassign</a>(); </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="class_ticket.html#a42ecd8b16c8e48a1e1cf94d512a62dd7">   36</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_ticket.html#a42ecd8b16c8e48a1e1cf94d512a62dd7">start</a>(); </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_ticket.html#aaf1fe66826ab515c073295e779d85a80">   37</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_ticket.html#aaf1fe66826ab515c073295e779d85a80">close</a>(); </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="class_ticket.html#a1f89bdbd2b9d93c2ed9d068ede0a972e">   38</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_ticket.html#a1f89bdbd2b9d93c2ed9d068ede0a972e">reopen</a>(); </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+</div>
+<div class="ttc" id="a_types_8h_html"><div class="ttname"><a href="_types_8h.html">Types.h</a></div><div class="ttdoc">Категории, статусы и правила проверки полей.</div></div>
+<div class="ttc" id="a_types_8h_html_a67a0db04d321a74b7e7fcfd3f1a3f70b"><div class="ttname"><a href="_types_8h.html#a67a0db04d321a74b7e7fcfd3f1a3f70b">Status</a></div><div class="ttdeci">Status</div><div class="ttdoc">Этап обработки заявки.</div><div class="ttdef"><b>Определения</b> Types.h:18</div></div>
+<div class="ttc" id="a_types_8h_html_a67a0db04d321a74b7e7fcfd3f1a3f70ba03c2e7e41ffc181a4e84080b4710e81e"><div class="ttname"><a href="_types_8h.html#a67a0db04d321a74b7e7fcfd3f1a3f70ba03c2e7e41ffc181a4e84080b4710e81e">Status::New</a></div><div class="ttdeci">@ New</div><div class="ttdoc">Исполнитель ещё не назначен.</div><div class="ttdef"><b>Определения</b> Types.h:19</div></div>
+<div class="ttc" id="a_types_8h_html_a9ca8f05608edcbf85ab6c2c85a439ccb"><div class="ttname"><a href="_types_8h.html#a9ca8f05608edcbf85ab6c2c85a439ccb">Category</a></div><div class="ttdeci">Category</div><div class="ttdoc">Направление обращения.</div><div class="ttdef"><b>Определения</b> Types.h:10</div></div>
+<div class="ttc" id="aclass_ticket_html_a0c8ef2681f78c1d34711d8793f51d0f0"><div class="ttname"><a href="class_ticket.html#a0c8ef2681f78c1d34711d8793f51d0f0">Ticket::description</a></div><div class="ttdeci">std::string description</div><div class="ttdoc">Подробное описание проблемы.</div><div class="ttdef"><b>Определения</b> Ticket.h:17</div></div>
+<div class="ttc" id="aclass_ticket_html_a169a29e5d69dc62220cb44fd3f1e93cb"><div class="ttname"><a href="class_ticket.html#a169a29e5d69dc62220cb44fd3f1e93cb">Ticket::classify</a></div><div class="ttdeci">void classify(Category category)</div><div class="ttdoc">Меняет категорию до начала выполнения.</div></div>
+<div class="ttc" id="aclass_ticket_html_a1f89bdbd2b9d93c2ed9d068ede0a972e"><div class="ttname"><a href="class_ticket.html#a1f89bdbd2b9d93c2ed9d068ede0a972e">Ticket::reopen</a></div><div class="ttdeci">void reopen()</div><div class="ttdoc">Возвращает закрытую заявку в статус «Назначена» с прежним исполнителем.</div></div>
+<div class="ttc" id="aclass_ticket_html_a40851dec60818690cebe79b5e1b9758c"><div class="ttname"><a href="class_ticket.html#a40851dec60818690cebe79b5e1b9758c">Ticket::title</a></div><div class="ttdeci">std::string title</div><div class="ttdoc">Краткая тема заявки.</div><div class="ttdef"><b>Определения</b> Ticket.h:16</div></div>
+<div class="ttc" id="aclass_ticket_html_a42ecd8b16c8e48a1e1cf94d512a62dd7"><div class="ttname"><a href="class_ticket.html#a42ecd8b16c8e48a1e1cf94d512a62dd7">Ticket::start</a></div><div class="ttdeci">void start()</div><div class="ttdoc">Начинает выполнение назначенной заявки.</div></div>
+<div class="ttc" id="aclass_ticket_html_a4b82f672279c5de8b8189da91328ca17"><div class="ttname"><a href="class_ticket.html#a4b82f672279c5de8b8189da91328ca17">Ticket::isBeforeStart</a></div><div class="ttdeci">bool isBeforeStart() const</div><div class="ttdoc">Новую или назначенную заявку ещё можно менять.</div></div>
+<div class="ttc" id="aclass_ticket_html_a4f47cfab9bfb7e87c351f0e005803ac8"><div class="ttname"><a href="class_ticket.html#a4f47cfab9bfb7e87c351f0e005803ac8">Ticket::getTitle</a></div><div class="ttdeci">const std::string &amp; getTitle() const</div><div class="ttdoc">Возвращает тему без копирования.</div></div>
+<div class="ttc" id="aclass_ticket_html_a57df20064bf4d2abca8e7468c6dd8f1d"><div class="ttname"><a href="class_ticket.html#a57df20064bf4d2abca8e7468c6dd8f1d">Ticket::assign</a></div><div class="ttdeci">void assign(int agentId)</div><div class="ttdoc">Назначает или заменяет исполнителя до начала работы.</div></div>
+<div class="ttc" id="aclass_ticket_html_a6bde20b1bf632bd2cbdcd6d61e1c4caa"><div class="ttname"><a href="class_ticket.html#a6bde20b1bf632bd2cbdcd6d61e1c4caa">Ticket::requesterId</a></div><div class="ttdeci">int requesterId</div><div class="ttdoc">ID автора обращения.</div><div class="ttdef"><b>Определения</b> Ticket.h:15</div></div>
+<div class="ttc" id="aclass_ticket_html_a6cb28d819e01c727ff9966b183f99a4f"><div class="ttname"><a href="class_ticket.html#a6cb28d819e01c727ff9966b183f99a4f">Ticket::id</a></div><div class="ttdeci">int id</div><div class="ttdoc">Положительный ID заявки.</div><div class="ttdef"><b>Определения</b> Ticket.h:14</div></div>
+<div class="ttc" id="aclass_ticket_html_a6e1e411b4eb630e6e188230d7170b617"><div class="ttname"><a href="class_ticket.html#a6e1e411b4eb630e6e188230d7170b617">Ticket::getCategory</a></div><div class="ttdeci">Category getCategory() const</div><div class="ttdoc">Возвращает категорию.</div></div>
+<div class="ttc" id="aclass_ticket_html_a7c26d7939fa0b52f268a73e61757d875"><div class="ttname"><a href="class_ticket.html#a7c26d7939fa0b52f268a73e61757d875">Ticket::Ticket</a></div><div class="ttdeci">Ticket(int id, int requesterId, const std::string &amp;title, const std::string &amp;description, Category category, Status status=Status::New, int assigneeId=0)</div><div class="ttdoc">Создаёт или восстанавливает корректную заявку.</div></div>
+<div class="ttc" id="aclass_ticket_html_a8029219aeeb9a9b09261da37dd7edfcf"><div class="ttname"><a href="class_ticket.html#a8029219aeeb9a9b09261da37dd7edfcf">Ticket::getAssigneeId</a></div><div class="ttdeci">int getAssigneeId() const</div><div class="ttdoc">Возвращает ID исполнителя или ноль.</div></div>
+<div class="ttc" id="aclass_ticket_html_a82934c2e49f4fe0efb9087c54189a256"><div class="ttname"><a href="class_ticket.html#a82934c2e49f4fe0efb9087c54189a256">Ticket::getRequesterId</a></div><div class="ttdeci">int getRequesterId() const</div><div class="ttdoc">Возвращает ID автора.</div></div>
+<div class="ttc" id="aclass_ticket_html_a940bda1501fee4ca74273ec4474e4419"><div class="ttname"><a href="class_ticket.html#a940bda1501fee4ca74273ec4474e4419">Ticket::unassign</a></div><div class="ttdeci">void unassign()</div><div class="ttdoc">Снимает назначение и возвращает статус New.</div></div>
+<div class="ttc" id="aclass_ticket_html_a99054559e45e7dcb56073bbb90ed0302"><div class="ttname"><a href="class_ticket.html#a99054559e45e7dcb56073bbb90ed0302">Ticket::status</a></div><div class="ttdeci">Status status</div><div class="ttdoc">Текущий этап обработки.</div><div class="ttdef"><b>Определения</b> Ticket.h:19</div></div>
+<div class="ttc" id="aclass_ticket_html_aa1cca34130c060a904e12ab03519e58e"><div class="ttname"><a href="class_ticket.html#aa1cca34130c060a904e12ab03519e58e">Ticket::category</a></div><div class="ttdeci">Category category</div><div class="ttdoc">Направление обработки.</div><div class="ttdef"><b>Определения</b> Ticket.h:18</div></div>
+<div class="ttc" id="aclass_ticket_html_aa4e86d6321423a412bc993c3f77d4415"><div class="ttname"><a href="class_ticket.html#aa4e86d6321423a412bc993c3f77d4415">Ticket::getStatus</a></div><div class="ttdeci">Status getStatus() const</div><div class="ttdoc">Возвращает текущий статус.</div></div>
+<div class="ttc" id="aclass_ticket_html_aaf1fe66826ab515c073295e779d85a80"><div class="ttname"><a href="class_ticket.html#aaf1fe66826ab515c073295e779d85a80">Ticket::close</a></div><div class="ttdeci">void close()</div><div class="ttdoc">Закрывает выполняемую заявку.</div></div>
+<div class="ttc" id="aclass_ticket_html_ae3b1f292508ed2692cfa06faae80759b"><div class="ttname"><a href="class_ticket.html#ae3b1f292508ed2692cfa06faae80759b">Ticket::getDescription</a></div><div class="ttdeci">const std::string &amp; getDescription() const</div><div class="ttdoc">Возвращает описание без копирования.</div></div>
+<div class="ttc" id="aclass_ticket_html_aeadd1e3cf682323c28be40fa3d2ee0d0"><div class="ttname"><a href="class_ticket.html#aeadd1e3cf682323c28be40fa3d2ee0d0">Ticket::assigneeId</a></div><div class="ttdeci">int assigneeId</div><div class="ttdoc">ID исполнителя; у новой заявки равен нулю.</div><div class="ttdef"><b>Определения</b> Ticket.h:20</div></div>
+<div class="ttc" id="aclass_ticket_html_af280b3fa8870fd0311e8d86cf19dcf5a"><div class="ttname"><a href="class_ticket.html#af280b3fa8870fd0311e8d86cf19dcf5a">Ticket::getId</a></div><div class="ttdeci">int getId() const</div><div class="ttdoc">Возвращает ID заявки.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

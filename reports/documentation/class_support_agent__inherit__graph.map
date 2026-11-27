@@ -1,0 +1,5 @@
+<map id="SupportAgent" name="SupportAgent">
+<area shape="rect" id="Node000001" title="Исполнитель с набором специализаций." alt="" coords="5,242,143,369"/>
+<area shape="rect" id="Node000002" href="$class_user.html" title="Пользователь, который может подать обращение." alt="" coords="27,5,121,194"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,206,77,242,72,241,74,211"/>
+</map>

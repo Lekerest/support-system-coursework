@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Система учёта обращений: Исходный файл SupportSystem.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Система учёта обращений
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<div id="main-nav">
+  <div id="navrow1" class="tabs">
+    <ul class="tablist">
+      <li><a href="index.html"><span>Титульная&#160;страница</span></a></li>
+      <li><a href="annotated.html"><span>Классы</span></a></li>
+      <li class="current"><a href="files.html"><span>Файлы</span></a></li>
+    </ul>
+  </div>
+  <div id="navrow2" class="tabs2">
+    <ul class="tablist">
+      <li><a href="files.html"><span>Файлы</span></a></li>
+      <li><a href="globals.html"><span>Список&#160;членов&#160;всех&#160;файлов</span></a></li>
+    </ul>
+  </div>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">SupportSystem.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_support_system_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once </span><span class="comment">// Подключаем заголовок только один раз.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;iosfwd&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;memory&gt;</span> <span class="comment">// Подключаем единоличное владение пользователями.</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;string&gt;</span> <span class="comment">// Подключаем текстовые данные.</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;vector&gt;</span> <span class="comment">// Подключаем коллекции пользователей и заявок.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="_user_8h.html">User.h</a>&quot;</span> <span class="comment">// Подключаем общий тип пользователя.</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="_ticket_8h.html">Ticket.h</a>&quot;</span> <span class="comment">// Подключаем заявку.</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="class_support_system.html">   15</a></span><span class="keyword">class </span><a class="code hl_function" href="class_support_system.html#ad0b86b74d1e1c4c25f3acf47853b3320">SupportSystem</a></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>{</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="class_support_system.html#a0b7b428d0565df953ed320b98fe9f0ad">   18</a></span>    std::vector&lt;std::unique_ptr&lt;User&gt;&gt; <a class="code hl_variable" href="class_support_system.html#a0b7b428d0565df953ed320b98fe9f0ad">users</a>; </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="class_support_system.html#a16bd6af9424a2012c66d0c4d7dbc474c">   19</a></span>    std::vector&lt;Ticket&gt; <a class="code hl_variable" href="class_support_system.html#a16bd6af9424a2012c66d0c4d7dbc474c">tickets</a>; </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="class_support_system.html#aeb1a9ac0529d8b042143eb5fd4884830">   20</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_support_system.html#aeb1a9ac0529d8b042143eb5fd4884830">nextUserId</a>; </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="class_support_system.html#aa997caa4bbc784f7a66bf75d0dcb9dba">   21</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_support_system.html#aa997caa4bbc784f7a66bf75d0dcb9dba">nextTicketId</a>; </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="class_support_system.html#a63b0c4e7a0d09c6901d9daf9e698d5c6">   23</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="class_user.html">User</a>* <a class="code hl_function" href="class_support_system.html#a63b0c4e7a0d09c6901d9daf9e698d5c6">findUser</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>) <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="class_support_system.html#a15a1cd5bd8b7fc4fdd10eefa96d96386">   24</a></span>    std::size_t <a class="code hl_function" href="class_support_system.html#a15a1cd5bd8b7fc4fdd10eefa96d96386">findTicketIndex</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>) <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_support_system.html#aa3c284c32b46d8ececa54d0693915a1d">   25</a></span>    <a class="code hl_class" href="class_ticket.html">Ticket</a>&amp; <a class="code hl_function" href="class_support_system.html#aa3c284c32b46d8ececa54d0693915a1d">editTicket</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>); </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="class_support_system.html#ab5e9513f3cf9968fae5a6c4509c161c2">   26</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#ab5e9513f3cf9968fae5a6c4509c161c2">writeTo</a>(std::ostream&amp; out) <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="class_support_system.html#ac92cafe6e4c1cbd07efc35a75c8c9b71">   27</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#ac92cafe6e4c1cbd07efc35a75c8c9b71">readUsers</a>(std::istream&amp; in); </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="class_support_system.html#a5f9905eb13e91e7648b24236eb88bd67">   28</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#a5f9905eb13e91e7648b24236eb88bd67">readTickets</a>(std::istream&amp; in); </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="class_support_system.html#ad0b86b74d1e1c4c25f3acf47853b3320">   31</a></span>    <a class="code hl_function" href="class_support_system.html#ad0b86b74d1e1c4c25f3acf47853b3320">SupportSystem</a>(); </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="class_support_system.html#a8db0c9f525e199450b994f3cfd3089c7">   32</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_support_system.html#a8db0c9f525e199450b994f3cfd3089c7">addUser</a>(<span class="keyword">const</span> std::string&amp; name); </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="class_support_system.html#adf210d88c2b2d7877eaa2e2553651196">   33</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_support_system.html#adf210d88c2b2d7877eaa2e2553651196">addAgent</a>(<span class="keyword">const</span> std::string&amp; name, <span class="keyword">const</span> std::vector&lt;Category&gt;&amp; specializations); </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="class_support_system.html#a1be0262e856631c14995c61eae8872d2">   34</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_support_system.html#a1be0262e856631c14995c61eae8872d2">registerTicket</a>(<span class="keywordtype">int</span> requesterId, <span class="keyword">const</span> std::string&amp; title, <span class="keyword">const</span> std::string&amp; description, <a class="code hl_enumeration" href="_types_8h.html#a9ca8f05608edcbf85ab6c2c85a439ccb">Category</a> category); </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="class_support_system.html#a8053a041e04e1942472de3a9c8c62b3e">   35</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="class_user.html">User</a>&amp; <a class="code hl_function" href="class_support_system.html#a8053a041e04e1942472de3a9c8c62b3e">getUser</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>) <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="class_support_system.html#a1a1ea332ed7ff29eb38b985aa6a2c121">   38</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="class_ticket.html">Ticket</a>&amp; <a class="code hl_function" href="class_support_system.html#a1a1ea332ed7ff29eb38b985aa6a2c121">getTicket</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="class_support_system.html#aafd478ab40899731f8e944b6be848838">   40</a></span>    std::vector&lt;const User*&gt; <a class="code hl_function" href="class_support_system.html#aafd478ab40899731f8e944b6be848838">getUsers</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="class_support_system.html#a185f7fe4cae4e28657f94f2b34320a63">   41</a></span>    <span class="keyword">const</span> std::vector&lt;Ticket&gt;&amp; <a class="code hl_function" href="class_support_system.html#a185f7fe4cae4e28657f94f2b34320a63">getTickets</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="class_support_system.html#a78ae153a8e84e895b8193dd928d1d5a2">   42</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#a78ae153a8e84e895b8193dd928d1d5a2">classifyTicket</a>(<span class="keywordtype">int</span> ticketId, <a class="code hl_enumeration" href="_types_8h.html#a9ca8f05608edcbf85ab6c2c85a439ccb">Category</a> category); </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="class_support_system.html#a5180dadcbfb44d62c739d239610da3de">   49</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#a5180dadcbfb44d62c739d239610da3de">assignTicket</a>(<span class="keywordtype">int</span> ticketId, <span class="keywordtype">int</span> agentId);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="class_support_system.html#a5911b435446df523a78302e9ec758265">   50</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#a5911b435446df523a78302e9ec758265">unassignTicket</a>(<span class="keywordtype">int</span> ticketId); </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="class_support_system.html#af558ffa4fab746f1112a4e4e62209bfc">   51</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#af558ffa4fab746f1112a4e4e62209bfc">startTicket</a>(<span class="keywordtype">int</span> ticketId); </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="class_support_system.html#ae083085c75a7d02bcdda0ba560992ec3">   52</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#ae083085c75a7d02bcdda0ba560992ec3">closeTicket</a>(<span class="keywordtype">int</span> ticketId); </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="class_support_system.html#ac94abfd5056f31689d0dda173edec8a9">   53</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#ac94abfd5056f31689d0dda173edec8a9">reopenTicket</a>(<span class="keywordtype">int</span> ticketId); </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="class_support_system.html#a779c488f9fcc292f1c9aa8e254ecc2a6">   57</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#a779c488f9fcc292f1c9aa8e254ecc2a6">saveToFile</a>(<span class="keyword">const</span> std::string&amp; path) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="class_support_system.html#af9e4515af04eac79bc4bed51556c7d23">   61</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_support_system.html#af9e4515af04eac79bc4bed51556c7d23">loadFromFile</a>(<span class="keyword">const</span> std::string&amp; path);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>};</div>
+</div>
+<div class="ttc" id="a_ticket_8h_html"><div class="ttname"><a href="_ticket_8h.html">Ticket.h</a></div><div class="ttdoc">Данные заявки и допустимые операции над ней.</div></div>
+<div class="ttc" id="a_types_8h_html_a9ca8f05608edcbf85ab6c2c85a439ccb"><div class="ttname"><a href="_types_8h.html#a9ca8f05608edcbf85ab6c2c85a439ccb">Category</a></div><div class="ttdeci">Category</div><div class="ttdoc">Направление обращения.</div><div class="ttdef"><b>Определения</b> Types.h:10</div></div>
+<div class="ttc" id="a_user_8h_html"><div class="ttname"><a href="_user_8h.html">User.h</a></div><div class="ttdoc">Пользователь службы поддержки.</div></div>
+<div class="ttc" id="aclass_support_system_html_a0b7b428d0565df953ed320b98fe9f0ad"><div class="ttname"><a href="class_support_system.html#a0b7b428d0565df953ed320b98fe9f0ad">SupportSystem::users</a></div><div class="ttdeci">std::vector&lt; std::unique_ptr&lt; User &gt; &gt; users</div><div class="ttdoc">Система владеет пользователями разных классов.</div><div class="ttdef"><b>Определения</b> SupportSystem.h:18</div></div>
+<div class="ttc" id="aclass_support_system_html_a15a1cd5bd8b7fc4fdd10eefa96d96386"><div class="ttname"><a href="class_support_system.html#a15a1cd5bd8b7fc4fdd10eefa96d96386">SupportSystem::findTicketIndex</a></div><div class="ttdeci">std::size_t findTicketIndex(int id) const</div><div class="ttdoc">Если номера нет, возвращаем tickets.size().</div></div>
+<div class="ttc" id="aclass_support_system_html_a16bd6af9424a2012c66d0c4d7dbc474c"><div class="ttname"><a href="class_support_system.html#a16bd6af9424a2012c66d0c4d7dbc474c">SupportSystem::tickets</a></div><div class="ttdeci">std::vector&lt; Ticket &gt; tickets</div><div class="ttdoc">Система хранит заявки как обычные значения.</div><div class="ttdef"><b>Определения</b> SupportSystem.h:19</div></div>
+<div class="ttc" id="aclass_support_system_html_a185f7fe4cae4e28657f94f2b34320a63"><div class="ttname"><a href="class_support_system.html#a185f7fe4cae4e28657f94f2b34320a63">SupportSystem::getTickets</a></div><div class="ttdeci">const std::vector&lt; Ticket &gt; &amp; getTickets() const</div><div class="ttdoc">Даём посмотреть список заявок без права изменения.</div></div>
+<div class="ttc" id="aclass_support_system_html_a1a1ea332ed7ff29eb38b985aa6a2c121"><div class="ttname"><a href="class_support_system.html#a1a1ea332ed7ff29eb38b985aa6a2c121">SupportSystem::getTicket</a></div><div class="ttdeci">const Ticket &amp; getTicket(int id) const</div><div class="ttdoc">Даём прочитать заявку по номеру.</div></div>
+<div class="ttc" id="aclass_support_system_html_a1be0262e856631c14995c61eae8872d2"><div class="ttname"><a href="class_support_system.html#a1be0262e856631c14995c61eae8872d2">SupportSystem::registerTicket</a></div><div class="ttdeci">int registerTicket(int requesterId, const std::string &amp;title, const std::string &amp;description, Category category)</div><div class="ttdoc">Регистрируем обращение существующего пользователя.</div></div>
+<div class="ttc" id="aclass_support_system_html_a5180dadcbfb44d62c739d239610da3de"><div class="ttname"><a href="class_support_system.html#a5180dadcbfb44d62c739d239610da3de">SupportSystem::assignTicket</a></div><div class="ttdeci">void assignTicket(int ticketId, int agentId)</div><div class="ttdoc">Назначает исполнителя новой или уже назначенной заявке.</div></div>
+<div class="ttc" id="aclass_support_system_html_a5911b435446df523a78302e9ec758265"><div class="ttname"><a href="class_support_system.html#a5911b435446df523a78302e9ec758265">SupportSystem::unassignTicket</a></div><div class="ttdeci">void unassignTicket(int ticketId)</div><div class="ttdoc">Снимаем назначение до начала работы.</div></div>
+<div class="ttc" id="aclass_support_system_html_a5f9905eb13e91e7648b24236eb88bd67"><div class="ttname"><a href="class_support_system.html#a5f9905eb13e91e7648b24236eb88bd67">SupportSystem::readTickets</a></div><div class="ttdeci">void readTickets(std::istream &amp;in)</div><div class="ttdoc">Читаем заявки и проверяем номера автора и исполнителя.</div></div>
+<div class="ttc" id="aclass_support_system_html_a63b0c4e7a0d09c6901d9daf9e698d5c6"><div class="ttname"><a href="class_support_system.html#a63b0c4e7a0d09c6901d9daf9e698d5c6">SupportSystem::findUser</a></div><div class="ttdeci">const User * findUser(int id) const</div><div class="ttdoc">Возвращаем nullptr, если номера нет.</div></div>
+<div class="ttc" id="aclass_support_system_html_a779c488f9fcc292f1c9aa8e254ecc2a6"><div class="ttname"><a href="class_support_system.html#a779c488f9fcc292f1c9aa8e254ecc2a6">SupportSystem::saveToFile</a></div><div class="ttdeci">void saveToFile(const std::string &amp;path) const</div><div class="ttdoc">Сохраняет пользователей и заявки в одном файле формата V1.</div></div>
+<div class="ttc" id="aclass_support_system_html_a78ae153a8e84e895b8193dd928d1d5a2"><div class="ttname"><a href="class_support_system.html#a78ae153a8e84e895b8193dd928d1d5a2">SupportSystem::classifyTicket</a></div><div class="ttdeci">void classifyTicket(int ticketId, Category category)</div></div>
+<div class="ttc" id="aclass_support_system_html_a8053a041e04e1942472de3a9c8c62b3e"><div class="ttname"><a href="class_support_system.html#a8053a041e04e1942472de3a9c8c62b3e">SupportSystem::getUser</a></div><div class="ttdeci">const User &amp; getUser(int id) const</div></div>
+<div class="ttc" id="aclass_support_system_html_a8db0c9f525e199450b994f3cfd3089c7"><div class="ttname"><a href="class_support_system.html#a8db0c9f525e199450b994f3cfd3089c7">SupportSystem::addUser</a></div><div class="ttdeci">int addUser(const std::string &amp;name)</div><div class="ttdoc">Добавляем обычного пользователя.</div></div>
+<div class="ttc" id="aclass_support_system_html_aa3c284c32b46d8ececa54d0693915a1d"><div class="ttname"><a href="class_support_system.html#aa3c284c32b46d8ececa54d0693915a1d">SupportSystem::editTicket</a></div><div class="ttdeci">Ticket &amp; editTicket(int id)</div><div class="ttdoc">Доступ к изменению заявки есть только у системы.</div></div>
+<div class="ttc" id="aclass_support_system_html_aa997caa4bbc784f7a66bf75d0dcb9dba"><div class="ttname"><a href="class_support_system.html#aa997caa4bbc784f7a66bf75d0dcb9dba">SupportSystem::nextTicketId</a></div><div class="ttdeci">int nextTicketId</div><div class="ttdoc">Храним следующий свободный номер заявки.</div><div class="ttdef"><b>Определения</b> SupportSystem.h:21</div></div>
+<div class="ttc" id="aclass_support_system_html_aafd478ab40899731f8e944b6be848838"><div class="ttname"><a href="class_support_system.html#aafd478ab40899731f8e944b6be848838">SupportSystem::getUsers</a></div><div class="ttdeci">std::vector&lt; const User * &gt; getUsers() const</div></div>
+<div class="ttc" id="aclass_support_system_html_ab5e9513f3cf9968fae5a6c4509c161c2"><div class="ttname"><a href="class_support_system.html#ab5e9513f3cf9968fae5a6c4509c161c2">SupportSystem::writeTo</a></div><div class="ttdeci">void writeTo(std::ostream &amp;out) const</div><div class="ttdoc">Записываем данные в формате V1.</div></div>
+<div class="ttc" id="aclass_support_system_html_ac92cafe6e4c1cbd07efc35a75c8c9b71"><div class="ttname"><a href="class_support_system.html#ac92cafe6e4c1cbd07efc35a75c8c9b71">SupportSystem::readUsers</a></div><div class="ttdeci">void readUsers(std::istream &amp;in)</div><div class="ttdoc">Читаем пользователей перед загрузкой заявок.</div></div>
+<div class="ttc" id="aclass_support_system_html_ac94abfd5056f31689d0dda173edec8a9"><div class="ttname"><a href="class_support_system.html#ac94abfd5056f31689d0dda173edec8a9">SupportSystem::reopenTicket</a></div><div class="ttdeci">void reopenTicket(int ticketId)</div></div>
+<div class="ttc" id="aclass_support_system_html_ad0b86b74d1e1c4c25f3acf47853b3320"><div class="ttname"><a href="class_support_system.html#ad0b86b74d1e1c4c25f3acf47853b3320">SupportSystem::SupportSystem</a></div><div class="ttdeci">SupportSystem()</div><div class="ttdoc">Начинаем нумерацию с единицы.</div></div>
+<div class="ttc" id="aclass_support_system_html_adf210d88c2b2d7877eaa2e2553651196"><div class="ttname"><a href="class_support_system.html#adf210d88c2b2d7877eaa2e2553651196">SupportSystem::addAgent</a></div><div class="ttdeci">int addAgent(const std::string &amp;name, const std::vector&lt; Category &gt; &amp;specializations)</div><div class="ttdoc">Добавляем исполнителя с категориями.</div></div>
+<div class="ttc" id="aclass_support_system_html_ae083085c75a7d02bcdda0ba560992ec3"><div class="ttname"><a href="class_support_system.html#ae083085c75a7d02bcdda0ba560992ec3">SupportSystem::closeTicket</a></div><div class="ttdeci">void closeTicket(int ticketId)</div><div class="ttdoc">Закрываем заявку после выполнения.</div></div>
+<div class="ttc" id="aclass_support_system_html_aeb1a9ac0529d8b042143eb5fd4884830"><div class="ttname"><a href="class_support_system.html#aeb1a9ac0529d8b042143eb5fd4884830">SupportSystem::nextUserId</a></div><div class="ttdeci">int nextUserId</div><div class="ttdoc">Храним следующий свободный номер пользователя.</div><div class="ttdef"><b>Определения</b> SupportSystem.h:20</div></div>
+<div class="ttc" id="aclass_support_system_html_af558ffa4fab746f1112a4e4e62209bfc"><div class="ttname"><a href="class_support_system.html#af558ffa4fab746f1112a4e4e62209bfc">SupportSystem::startTicket</a></div><div class="ttdeci">void startTicket(int ticketId)</div><div class="ttdoc">Переводим назначенную заявку в работу.</div></div>
+<div class="ttc" id="aclass_support_system_html_af9e4515af04eac79bc4bed51556c7d23"><div class="ttname"><a href="class_support_system.html#af9e4515af04eac79bc4bed51556c7d23">SupportSystem::loadFromFile</a></div><div class="ttdeci">void loadFromFile(const std::string &amp;path)</div><div class="ttdoc">Проверяет файл V1 и заменяет текущее состояние только при успешном чтении.</div></div>
+<div class="ttc" id="aclass_ticket_html"><div class="ttname"><a href="class_ticket.html">Ticket</a></div><div class="ttdoc">Обращение с контролем допустимых переходов статуса.</div><div class="ttdef"><b>Определения</b> Ticket.h:12</div></div>
+<div class="ttc" id="aclass_user_html"><div class="ttname"><a href="class_user.html">User</a></div><div class="ttdoc">Пользователь, который может подать обращение.</div><div class="ttdef"><b>Определения</b> User.h:13</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

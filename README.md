@@ -6,15 +6,14 @@
 
 ## Готовые отчёты
 
-Скачайте нужный HTML-файл и откройте его в браузере. Страницы, диаграммы и стили
-встроены в файл, поэтому отчёт можно переслать отдельно и открыть без интернета.
-На GitHub используйте кнопку скачивания файла. Для переходов внутри отчёта нужен JavaScript.
+Скачайте репозиторий целиком или клонируйте его. Откройте нужную главную страницу
+в браузере. Страницы, стили и диаграммы лежат рядом в папке каждого отчёта.
 
-- **Документация.** [documentation.html](reports/documentation.html)
-- **Покрытие тестами.** [test-coverage.html](reports/test-coverage.html)
+- **Документация.** [Главная страница](reports/documentation/index.html)
+- **Покрытие тестами.** [Сводка покрытия](reports/test-coverage/index.html)
 
 В готовом отчёте 100% функций, 94,13% строк и 89,52% ветвей по исходникам
-модели, консоли и GUI, подключённым к тестовым программам.
+модели, консоли и оконной версии, подключённым к тестовым программам.
 
 ## Как устроен код
 
@@ -58,12 +57,24 @@ cmake --build build
 ```sh
 cmake -S . -B build/gui -DBUILD_GUI=ON -DBUILD_TESTS=ON \
     -DCMAKE_PREFIX_PATH="$(brew --prefix qtbase)"
-cmake --build build/gui
+cmake --build build/gui --parallel 4
 open build/gui/gui/support_system_gui.app
 ```
 
 Начните с вкладки «Пользователи», чтобы добавить автора и исполнителя, или откройте
 готовое сохранение через кнопку «Открыть файл…».
+
+**Пересборка после изменений**
+
+```sh
+cmake --build build/gui --parallel 4
+```
+
+**Чистая пересборка**
+
+```sh
+cmake --build build/gui --clean-first --parallel 4
+```
 
 ## Тесты и покрытие
 
@@ -74,20 +85,18 @@ ctest --test-dir build/gui --output-on-failure
 ```
 
 На macOS прошли 38 проверок модели, файлов и консоли и 2 теста оконного интерфейса.
-GUI-тесты проверяют работу с заявкой, её повторное открытие и обмен сохранениями с моделью.
+Тесты оконного интерфейса проверяют работу с заявкой, её повторное открытие и обмен
+сохранениями с моделью.
 На Windows проект в рамках этой проверки не запускался.
-
-Для сборки самостоятельных HTML-файлов нужен Python 3. Команды ниже создают
-промежуточные страницы в `reports/test-coverage/` и собирают из них готовый файл.
 
 ```sh
 ./coverage.sh -DCMAKE_PREFIX_PATH="$(brew --prefix qtbase)"
-open reports/test-coverage.html
+open reports/test-coverage/index.html
 ```
 
 Скрипт для macOS запускает оба набора Google Test. Apple Clang добавляет счётчики
 в программу, `llvm-profdata` объединяет результаты, а `llvm-cov` строит отчёт
-по модели, консоли и GUI. Точки входа двух приложений `main.cpp` и исходники тестов
+по модели, консоли и оконной версии. Точки входа двух приложений `main.cpp` и исходники тестов
 в замер не входят.
 Нажмите на имя файла в таблице покрытия, чтобы увидеть счётчики выполнения и подсветку
 непокрытых строк.
@@ -97,9 +106,8 @@ open reports/test-coverage.html
 На macOS Doxygen и Graphviz можно установить командой `brew install doxygen graphviz`.
 
 ```sh
-doxygen Doxyfile
-python3 pack_report.py reports/documentation
-open reports/documentation.html
+./documentation.sh
+open reports/documentation/index.html
 ```
 
 Doxygen читает комментарии в заголовках и формирует HTML со списком классов и методов.
@@ -108,5 +116,4 @@ Doxygen читает комментарии в заголовках и форм�
 рисует их в SVG. В диаграмме статусов есть переход «Закрыта → Назначена» при повторном
 открытии.
 
-Doxygen создаёт промежуточные страницы в `reports/documentation/`.
-Скрипт `pack_report.py` собирает их в готовый HTML-файл.
+Doxygen сохраняет страницы, диаграммы и стили в `reports/documentation/`.

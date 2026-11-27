@@ -1,0 +1,7 @@
+<map id="MainWindow" name="MainWindow">
+<area shape="rect" id="Node000001" title="Показываем заявки и пользователей и передаём действия кнопок в SupportSystem." alt="" coords="44,529,196,982"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,198,101,265"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,277,94,529,88,530,59,283"/>
+<area shape="rect" id="Node000003" href="$class_support_system.html" title="Управляем связанными пользователями, исполнителями и заявками." alt="" coords="126,5,248,458"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,455,153,513,148,512,157,460"/>
+</map>

@@ -37,6 +37,12 @@ digraph model {
 }
 @enddot
 
+@section facade Паттерн «Фасад»
+Консоль и MainWindow используют SupportSystem как общий интерфейс для работы с заявками.
+Например, SupportSystem::assignTicket() находит заявку и пользователя по номерам,
+проверяет статус заявки и специализацию исполнителя, затем вызывает Ticket::assign().
+Правила назначения определены в одном месте и действуют для обоих интерфейсов.
+
 @section lifecycle Статусы заявки
 @dot
 digraph lifecycle {
@@ -69,7 +75,7 @@ digraph lifecycle {
 и работает с теми же файлами V1, что и консоль.
 
 @section build Сборка документации
-В каталоге coursework/support_system выполните команду <code>./documentation.sh</code>.
+В корне репозитория выполните команду <code>./documentation.sh</code>.
 Для построения диаграмм требуется Graphviz (команда dot).
 Откройте <code>reports/documentation/index.html</code>.
 */

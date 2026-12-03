@@ -5,6 +5,9 @@
 !coverage.sh
 !documentation.sh
 
+# Храним файлы сборки и промежуточные данные покрытия локально.
+/build/
+
 # Храним многостраничные отчёты вместе со стилями, диаграммами и скриптами.
 !/reports/documentation/**
 !/reports/test-coverage/**

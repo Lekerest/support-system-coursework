@@ -11,6 +11,7 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QLineEdit>
+#include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QStatusBar>
@@ -27,7 +28,9 @@ void fillDialog(MainWindow& window, const char* buttonName, const std::function<
     QPushButton* button = window.findChild<QPushButton*>(QString::fromUtf8(buttonName));
     ASSERT_NE(button, nullptr);
     ASSERT_TRUE(button->isEnabled());
-    QTimer::singleShot(0, &window, [fill] // Заполняем форму после её открытия в цикле событий Qt.
+    QTimer timer; // Таймер работает только пока тест нажимает кнопку и ждёт форму.
+    timer.setSingleShot(true);
+    QObject::connect(&timer, &QTimer::timeout, &window, [fill]
     {
         QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
         ASSERT_NE(dialog, nullptr);
@@ -37,7 +40,9 @@ void fillDialog(MainWindow& window, const char* buttonName, const std::function<
             dialog->reject(); // Закрываем форму, если проверка внутри неё не прошла.
         }
     });
+    timer.start(0); // Заполняем форму после её открытия в цикле событий Qt.
     button->click();
+    EXPECT_FALSE(timer.isActive()); // Нажатие должно было открыть модальное окно.
 }
 
 void enterText(QDialog& dialog, const char* field, const char* text) // Ищем поле формы по имени и вводим текст.
@@ -55,7 +60,7 @@ void acceptDialog(QDialog& dialog) // Подтверждаем форму той
     buttons->button(QDialogButtonBox::Ok)->click();
 }
 
-void selectPath(QFileDialog& file, const QString& path) // Вводим путь в файловом диалоге и проверяем подтверждение.
+void enterPath(QFileDialog& file, const QString& path) // Вводим путь в файловом диалоге.
 {
     const QFileInfo entry(path);
     file.setDirectory(entry.absolutePath());
@@ -66,6 +71,11 @@ void selectPath(QFileDialog& file, const QString& path) // Вводим путь
     const QFileInfo selected(file.selectedFiles().front());
     EXPECT_EQ(selected.fileName(), entry.fileName());
     EXPECT_EQ(selected.absoluteDir().canonicalPath(), entry.absoluteDir().canonicalPath());
+}
+
+void selectPath(QFileDialog& file, const QString& path) // Выбираем путь и проверяем подтверждение.
+{
+    ASSERT_NO_FATAL_FAILURE(enterPath(file, path));
     QDialog& dialog = file; // Вызываем виртуальное подтверждение через публичный метод QDialog.
     bool accepted = false;
     const QMetaObject::Connection connection = QObject::connect(&file, &QDialog::accepted, [&accepted] { accepted = true; });
@@ -73,6 +83,28 @@ void selectPath(QFileDialog& file, const QString& path) // Вводим путь
     QApplication::processEvents(); // Даём Qt завершить обработку подтверждения.
     QObject::disconnect(connection);
     EXPECT_TRUE(accepted);
+}
+
+void addAuthor(MainWindow& window, const char* name) // Добавляем автора через вкладку пользователей.
+{
+    QTabWidget* tabs = window.findChild<QTabWidget*>();
+    ASSERT_NE(tabs, nullptr);
+    tabs->setCurrentIndex(1);
+    fillDialog(window, "addUser", [name](QDialog& dialog)
+    {
+        enterText(dialog, "name", name);
+        acceptDialog(dialog);
+    });
+    tabs->setCurrentIndex(0); // Возвращаемся к заявкам.
+}
+
+void answerMessage(QDialog& dialog, const char* text, QMessageBox::StandardButton answer) // Проверяем сообщение и нажимаем нужную кнопку.
+{
+    QMessageBox* message = qobject_cast<QMessageBox*>(&dialog);
+    ASSERT_NE(message, nullptr);
+    EXPECT_TRUE(message->text().contains(QString::fromUtf8(text)));
+    ASSERT_NE(message->button(answer), nullptr);
+    message->button(answer)->click();
 }
 }
 
@@ -214,6 +246,119 @@ TEST(MainWindowTest, OpensAndSavesTheSameFormatAsConsole) // Открываем 
     EXPECT_EQ(saved.getTicket(id).getCategory(), Category::Account);
     EXPECT_EQ(saved.getTicket(id).getAssigneeId(), 0);
     EXPECT_TRUE(window.statusBar()->currentMessage().contains(QFileInfo(outputPath).fileName())); // Видно, куда записали данные.
+}
+
+TEST(MainWindowTest, RequiresAuthorBeforeCreatingTicket) // Без пользователей окно подсказывает, как добавить автора.
+{
+    MainWindow window;
+    window.show();
+    fillDialog(window, "newTicket", [](QDialog& dialog)
+    {
+        answerMessage(dialog, "Добавьте пользователя", QMessageBox::Ok);
+    });
+
+    QTableWidget* tickets = window.findChild<QTableWidget*>("tickets");
+    ASSERT_NE(tickets, nullptr);
+    EXPECT_EQ(tickets->rowCount(), 0);
+}
+
+TEST(MainWindowTest, CancelsTicketCreation) // Отмена заполненной формы оставляет список заявок пустым.
+{
+    MainWindow window;
+    window.show();
+    ASSERT_NO_FATAL_FAILURE(addAuthor(window, "Иван"));
+    fillDialog(window, "newTicket", [](QDialog& dialog)
+    {
+        enterText(dialog, "title", "Не работает принтер");
+        enterText(dialog, "description", "Не печатает документы");
+        QDialogButtonBox* buttons = dialog.findChild<QDialogButtonBox*>();
+        ASSERT_NE(buttons, nullptr);
+        ASSERT_NE(buttons->button(QDialogButtonBox::Cancel), nullptr);
+        buttons->button(QDialogButtonBox::Cancel)->click();
+    });
+
+    QTableWidget* tickets = window.findChild<QTableWidget*>("tickets");
+    ASSERT_NE(tickets, nullptr);
+    EXPECT_EQ(tickets->rowCount(), 0);
+}
+
+TEST(MainWindowTest, ShowsMessageWhenNoAgentMatches) // Без подходящего исполнителя заявка остаётся новой.
+{
+    MainWindow window;
+    window.show();
+    ASSERT_NO_FATAL_FAILURE(addAuthor(window, "Иван"));
+    fillDialog(window, "newTicket", [](QDialog& dialog)
+    {
+        enterText(dialog, "title", "Не работает принтер");
+        enterText(dialog, "description", "Не печатает документы");
+        acceptDialog(dialog);
+    });
+
+    QTableWidget* tickets = window.findChild<QTableWidget*>("tickets");
+    ASSERT_NE(tickets, nullptr);
+    ASSERT_EQ(tickets->rowCount(), 1);
+    fillDialog(window, "assign", [](QDialog& dialog)
+    {
+        answerMessage(dialog, "Добавьте исполнителя с нужной специализацией", QMessageBox::Ok);
+    });
+    EXPECT_EQ(tickets->item(0, 3)->text(), QString::fromUtf8("Новая"));
+}
+
+TEST(MainWindowTest, AsksBeforeReplacingExistingData) // При отказе сохраняем текущие данные, при согласии загружаем файл.
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+    const QString path = directory.filePath("другие заявки.txt");
+    SupportSystem imported;
+    const int author = imported.addUser("Анна");
+    imported.registerTicket(author, "Доступ к почте", "Не получается войти", Category::Account);
+    imported.saveToFile(QFile::encodeName(path).toStdString());
+
+    MainWindow window;
+    window.show();
+    ASSERT_NO_FATAL_FAILURE(addAuthor(window, "Иван"));
+    QPushButton* open = window.findChild<QPushButton*>("openFile");
+    QTableWidget* users = window.findChild<QTableWidget*>("users");
+    QTableWidget* tickets = window.findChild<QTableWidget*>("tickets");
+    ASSERT_NE(open, nullptr);
+    ASSERT_NE(users, nullptr);
+    ASSERT_NE(tickets, nullptr);
+
+    const auto importFile = [&](QMessageBox::StandardButton answer)
+    {
+        open->click();
+        QFileDialog* file = qobject_cast<QFileDialog*>(QApplication::activeModalWidget());
+        ASSERT_NE(file, nullptr);
+        ASSERT_NO_FATAL_FAILURE(enterPath(*file, path));
+        QTimer timer;
+        timer.setSingleShot(true);
+        QObject::connect(&timer, &QTimer::timeout, &window, [answer] // Отвечаем на вопрос после выбора файла.
+        {
+            QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+            ASSERT_NE(dialog, nullptr);
+            answerMessage(*dialog, "Загрузка заменит текущие данные", answer);
+            if (dialog->isVisible())
+            {
+                dialog->reject(); // Закрываем диалог при ошибке проверки.
+            }
+        });
+        timer.start(0);
+        QDialog& fileDialog = *file;
+        fileDialog.accept(); // Подтверждаем выбор, чтобы открыть вопрос о замене.
+        QApplication::processEvents();
+        EXPECT_FALSE(timer.isActive());
+    };
+
+    ASSERT_NO_FATAL_FAILURE(importFile(QMessageBox::No));
+    ASSERT_EQ(users->rowCount(), 1);
+    EXPECT_EQ(users->item(0, 1)->text(), QString::fromUtf8("Иван"));
+    EXPECT_EQ(tickets->rowCount(), 0);
+
+    ASSERT_NO_FATAL_FAILURE(importFile(QMessageBox::Yes));
+    ASSERT_EQ(users->rowCount(), 1);
+    EXPECT_EQ(users->item(0, 1)->text(), QString::fromUtf8("Анна"));
+    ASSERT_EQ(tickets->rowCount(), 1);
+    EXPECT_EQ(tickets->item(0, 1)->text(), QString::fromUtf8("Доступ к почте"));
 }
 
 int main(int argc, char* argv[]) // Создаём приложение Qt перед запуском Google Test.
